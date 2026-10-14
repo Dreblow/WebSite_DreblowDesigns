@@ -3,14 +3,16 @@
         "siteUrl": "https://www.dreblowdesigns.com",
         "includeExtensions": [".html"],
         "exclude": [
-        "local_dev/",
-        "resources/dev/",
-        "resources/js/",
-        "resources/css/",
-        "resources/images/",
-        "drafts/",
-        "404.html",
-        "pages/blog/local_py/"
+            ".vscode/",
+            "global/",
+            "local_dev/",
+            "pages/blog/local_py/",
+            "resources/",
+            "server/",
+            ".git/",
+            ".gitignore",
+            "README.md",
+            "404.html"
         ],
 
         "changefreq": "monthly"
@@ -18,18 +20,20 @@
 
     "imageBuild": {
         "exclude": [
+            ".vscode/",
+
             "local_dev/",
             "pages/blog/local_py/",
+
             "server/",
             ".git/",
-            ".github/",
-            ".vscode/"
-        ]
-    },
+            ".gitignore",
+            "README.md",
+            "404.html"
+        ],
 
-    "server": {
-        "nginx": {
-            "extraRules": "server/nginx/extra-rules.conf"
-        }
+        "build": [
+            "server/nginx/extra-rules.conf"
+        ]
     }
 }
