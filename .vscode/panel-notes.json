@@ -19,6 +19,11 @@
       "name": "pages/blog/local_markdown/Software_Languages/Python/PythonBasics.md",
       "path": "pages/blog/local_markdown/Software_Languages/Python/PythonBasics.md",
       "type": "markdown"
+    },
+    {
+      "name": "pages/blog/local_markdown/Linux/linux.md",
+      "path": "pages/blog/local_markdown/Linux/linux.md",
+      "type": "markdown"
     }
   ]
 }

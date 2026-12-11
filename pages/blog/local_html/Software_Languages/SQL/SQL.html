@@ -84,6 +84,7 @@
     <link rel="stylesheet" href="/pages/blog/local_css/github-dark.min.css?v=__DDS_CACHE_BUST__">
     <link rel="stylesheet" href="/pages/blog/local_css/dds-code-theme.css?v=__DDS_CACHE_BUST__">
     <link rel="stylesheet" href="/pages/blog/local_css/git-wiki-style-blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/command-card-blog.css?v=__DDS_CACHE_BUST__">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
@@ -105,7 +106,82 @@
 <main class="markdown-body git-wiki-section">
     <article>
         <p><em class="blogVersion">Version: Dec 11, 2026</em></p>
-<h1 id="sql-basics" tabindex="-1">SQL Basics</h1>
+<h1 id="sql-developer-toolbox" tabindex="-1">SQL Developer Toolbox</h1>
+<p>I have been hammering away on Leetcode and ran into SQL! I typically writt in VB, C# and Swift, so SQL is brand new. I said why not, I think SQL is worth while. It does come up and having a fundamental understanding of SQL is really worth anyone's while.</p>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:RENDER:command-card-two-row:START -->
+<main class="markdown-body command-card-section">
+    <article>
+        
+
+        <div class="cards-flex-container">
+            <div class="cards-container">
+                <div class="card-container">
+  <div class="title-container">
+    <h2>Fundamental SQL commands</h2>
+  </div>
+  <div class="info-container">
+    <table class="command-table">
+      <tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Select columns to return.</span></code></td><td class="cmd"><code class="hljs language-bash">SELECT</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Specify the source table.</span></code></td><td class="cmd"><code class="hljs language-bash">FROM</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Assign an alias to a table or column.</span></code></td><td class="cmd"><code class="hljs language-bash">AS</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Remove duplicate results.</span></code></td><td class="cmd"><code class="hljs language-bash">DISTINCT</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Filter individual rows.</span></code></td><td class="cmd"><code class="hljs language-bash">WHERE</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Combine rows from tables.</span></code></td><td class="cmd"><code class="hljs language-bash">JOIN</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Define the relationship between joined tables.</span></code></td><td class="cmd"><code class="hljs language-bash">ON</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Group rows by common values.</span></code></td><td class="cmd"><code class="hljs language-bash">GROUP BY</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Filter grouped results.</span></code></td><td class="cmd"><code class="hljs language-bash">HAVING</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Sort the results.</span></code></td><td class="cmd"><code class="hljs language-bash">ORDER BY</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Restrict the number of returned rows.</span></code></td><td class="cmd"><code class="hljs language-bash">LIMIT</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Insert new records.</span></code></td><td class="cmd"><code class="hljs language-bash">INSERT INTO</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Modify existing records.</span></code></td><td class="cmd"><code class="hljs language-bash">UPDATE</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Remove existing records.</span></code></td><td class="cmd"><code class="hljs language-bash">DELETE</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr>
+    </table>
+  </div>
+</div>
+            </div>
+        </div>
+    </article>
+</main>
+<!-- DDS:RENDER:command-card-two-row:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <h2 id="example-database" tabindex="-1">Example database</h2>
+<p>Let's use the same table throughout the documentation so that every example builds upon the previous one.</p>
+<h4 id="person" tabindex="-1">Person</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">id</th>
+<th style="text-align: center;">name</th>
+<th style="text-align: left;">email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: center;">Alice</td>
+<td style="text-align: left;">alice@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">Bob</td>
+<td style="text-align: left;">bob@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: center;">Charlie</td>
+<td style="text-align: left;">alice@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: center;">David</td>
+<td style="text-align: left;">david@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: center;">Emily</td>
+<td style="text-align: left;">bob@example.com</td>
+</tr>
+</tbody>
+</table>
+<h2 id="select-and-from" tabindex="-1">SELECT and FROM</h2>
+<p>Retrieve specific columns from a table.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> name, email
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
     </article>
 </main>
 <!-- DDS:RENDER:git-wiki-style-blog:END -->
