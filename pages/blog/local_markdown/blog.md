@@ -3,7 +3,7 @@ title: Hello Blog!
 description: Welcome to Derek Dreblow's blog, inspired by project notes and step-by-step solutions for engineering, software development, and server management.
 keywords: Derek Dreblow, blog, engineering, project notes, tutorials, Ubuntu, WireGuard, FTP Server
 author: Derek Dreblow
-version: 2026-09-06
+version: 2026-12-11
 categories:
   - Introduction
 tags:
@@ -31,11 +31,12 @@ This blog was inspired by all the note taking I have done over all my projects. 
 * [All that is SSH](./Linux/AllThatIsSSH.html)
 * [Nginx Web Server Setup Guide](./Linux/NginxWebServer.html)
 
+#### Software Languages
+* [SQL](./Software_Languages/SQL/SQL.html)
+* [Python Basics](./Software_Languages/Python/PythonBasics.html)
+
 #### Web Tools
 * [Markdown Editor](./WebTools//markdowneditor/MarkdownEditor.html)
-
-#### Python
-* [Python Basics](./Python/PythonBasics.html)
 
 #### Web Development
 * [Local Server - Python Base](./Web%20Dev/Local%20Server-Python.html)

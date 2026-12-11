@@ -107,10 +107,10 @@ cd local_dev
 source .venv/bin/activate
 ```
 
-Run the blog generator:
+Run the blog generator from root:
 
 ```bash
-python python/main.py
+python pages/blog/local_py/main.py
 ```
 
 ---
