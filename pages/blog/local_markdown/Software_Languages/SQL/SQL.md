@@ -211,3 +211,5 @@ WHERE A.id != B.id;
 ```
 
 This is exactly the technique used in LeetCode 182.
+
+I think this is a good spot to end on, lets just call this WIP 😉
