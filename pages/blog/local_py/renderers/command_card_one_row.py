@@ -12,6 +12,7 @@ def render(
         content,
         extensions=[
             "fenced_code",
+            "tables",
         ],
     )
 

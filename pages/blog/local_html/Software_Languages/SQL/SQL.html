@@ -1,0 +1,420 @@
+<!-- DDS:HEAD:START -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Tips and tricks for SQL">
+    <meta name="author" content="Derek Dreblow">
+    <meta name="keywords" content="SQL, Guide, How-to">
+
+    <title>Dreblow Design - SQL Cheat Sheet blog</title>
+
+    <link rel="canonical" href="https://www.dreblowdesigns.com/pages/blog/local_html/Software_Languages/SQL/SQL.html">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="SQL Cheat Sheet">
+    <meta property="og:description" content="Tips and tricks for SQL">
+    <meta property="og:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+    <meta property="og:url" content="https://www.dreblowdesigns.com/pages/blog/local_html/Software_Languages/SQL/SQL.html">
+    <meta property="og:type" content="website">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "SQL Cheat Sheet",
+      "description": "Tips and tricks for SQL",
+      "author": {
+        "@type": "Person",
+        "name": "Derek Dreblow"
+      },
+      "keywords": [
+        "SQL",
+        "SQLite",
+        "Guide"
+      ],
+      "articleSection": [
+        "SQL"
+      ],
+      "datePublished": "2026-12-11",
+      "image": "https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png",
+      "url": "https://www.dreblowdesigns.com/pages/blog/local_html/Software_Languages/SQL/SQL.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dreblow Designs",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png"
+        }
+      }
+    }
+    </script>
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SQL Cheat Sheet">
+    <meta name="twitter:description" content="Tips and tricks for SQL">
+    <meta name="twitter:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon.svg">
+    <link rel="shortcut icon" href="https://www.dreblowdesigns.com/favicon.ico">
+    <link rel="icon" type="image/png" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.dreblowdesigns.com/resources/images/favicon_io/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Dreblow Designs">
+    <link rel="manifest" href="https://www.dreblowdesigns.com/resources/images/favicon_io/site.webmanifest">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RT1T06DM1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", "G-9RT1T06DM1");
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/resources/css/styles.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/github-dark.min.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/dds-code-theme.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/git-wiki-style-blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/command-card-blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="/" aria-label="Home">Home</a></li>
+            <li><a href="/pages/about.html" aria-label="About">About</a></li>
+            <li><a href="/pages/contact/contact.html" aria-label="Contact">Contact</a></li>
+            <li><a href="/pages/blog/local_html/blog.html" aria-label="Blog">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- DDS:HEAD:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <p><em class="blogVersion">Version: Dec 11, 2026</em></p>
+<h1 id="sql-developer-toolbox" tabindex="-1">SQL Developer Toolbox</h1>
+<p>I have been hammering away on Leetcode and ran into SQL! I typically writt in VB, C# and Swift, so SQL is brand new. I said why not, I think SQL is worth while. It does come up and having a fundamental understanding of SQL is really worth anyone's while.</p>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:RENDER:command-card-two-row:START -->
+<main class="markdown-body command-card-section">
+    <article>
+        
+
+        <div class="cards-flex-container">
+            <div class="cards-container">
+                <div class="card-container">
+  <div class="title-container">
+    <h2>Fundamental SQL commands</h2>
+  </div>
+  <div class="info-container">
+    <table class="command-table">
+      <tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Select columns to return.</span></code></td><td class="cmd"><code class="hljs language-bash">SELECT</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Specify the source table.</span></code></td><td class="cmd"><code class="hljs language-bash">FROM</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Assign an alias to a table or column.</span></code></td><td class="cmd"><code class="hljs language-bash">AS</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Remove duplicate results.</span></code></td><td class="cmd"><code class="hljs language-bash">DISTINCT</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Filter individual rows.</span></code></td><td class="cmd"><code class="hljs language-bash">WHERE</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Combine rows from tables.</span></code></td><td class="cmd"><code class="hljs language-bash">JOIN</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Define the relationship between joined tables.</span></code></td><td class="cmd"><code class="hljs language-bash">ON</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Group rows by common values.</span></code></td><td class="cmd"><code class="hljs language-bash">GROUP BY</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Filter grouped results.</span></code></td><td class="cmd"><code class="hljs language-bash">HAVING</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Sort the results.</span></code></td><td class="cmd"><code class="hljs language-bash">ORDER BY</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Restrict the number of returned rows.</span></code></td><td class="cmd"><code class="hljs language-bash">LIMIT</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Insert new records.</span></code></td><td class="cmd"><code class="hljs language-bash">INSERT INTO</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Modify existing records.</span></code></td><td class="cmd"><code class="hljs language-bash">UPDATE</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr><tr><td class="desc"><code class="hljs language-bash"><span class="hljs-comment"># Remove existing records.</span></code></td><td class="cmd"><code class="hljs language-bash">DELETE</code><button class="copy-button" type="button" aria-label="Copy command" onclick="const code = this.parentElement.querySelector('code');navigator.clipboard.writeText(code.textContent);this.textContent = 'Copied!';setTimeout(() => this.textContent = 'Copy', 1200);">Copy</button></td></tr>
+    </table>
+  </div>
+</div>
+            </div>
+        </div>
+    </article>
+</main>
+<!-- DDS:RENDER:command-card-two-row:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <h2 id="example-database" tabindex="-1">Example database</h2>
+<p>Let's use the same table throughout the documentation so that every example builds upon the previous one.</p>
+<h4 id="person" tabindex="-1">Person</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">id</th>
+<th style="text-align: center;">name</th>
+<th style="text-align: left;">email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: center;">Alice</td>
+<td style="text-align: left;">alice@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">Bob</td>
+<td style="text-align: left;">bob@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: center;">Charlie</td>
+<td style="text-align: left;">alice@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: center;">David</td>
+<td style="text-align: left;">david@example.com</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: center;">Emily</td>
+<td style="text-align: left;">bob@example.com</td>
+</tr>
+</tbody>
+</table>
+<h3 id="select-and-from" tabindex="-1">SELECT and FROM</h3>
+<ul>
+<li>Retrieve specific columns from a table.</li>
+</ul>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> name, email
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+<ul>
+<li>Retrieve all columns from a table.</li>
+</ul>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+<h3 id="as-aliases" tabindex="-1">AS — Aliases</h3>
+<p>Assign a temporary name to a table or column. This does not modify the database.</p>
+<h4 id="table-alias" tabindex="-1">Table alias</h4>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> P.email
+<span class="hljs-keyword">FROM</span> Person <span class="hljs-keyword">AS</span> P;
+</code></pre>
+<h4 id="column-alias" tabindex="-1">Column alias</h4>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> email <span class="hljs-keyword">AS</span> EmailAddress
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+<blockquote>
+<p>Aliases are particularly useful when working with multiple tables containing the same column names.</p>
+</blockquote>
+<h4 id="where-filtering" tabindex="-1">WHERE — Filtering</h4>
+<p>Filter rows based on a condition.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">&gt;</span> <span class="hljs-number">2</span>;
+</code></pre>
+<h5 id="comparison-operators" tabindex="-1">Comparison operators</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operator</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">=</td>
+<td style="text-align: left;">Equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">!=</td>
+<td style="text-align: left;">Not equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt;&gt;</td>
+<td style="text-align: left;">Not equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;</td>
+<td style="text-align: left;">Greater than</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt;</td>
+<td style="text-align: left;">Less than</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;=</td>
+<td style="text-align: left;">Greater than or equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt;=</td>
+<td style="text-align: left;">Less than or equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">BETWEEN</td>
+<td style="text-align: left;">Within an inclusive range</td>
+</tr>
+<tr>
+<td style="text-align: left;">IN</td>
+<td style="text-align: left;">Matches a value in a collection</td>
+</tr>
+<tr>
+<td style="text-align: left;">LIKE</td>
+<td style="text-align: left;">Matches a pattern</td>
+</tr>
+<tr>
+<td style="text-align: left;">IS NULL</td>
+<td style="text-align: left;">Value is null</td>
+</tr>
+<tr>
+<td style="text-align: left;">IS NOT NULL</td>
+<td style="text-align: left;">Value is not null</td>
+</tr>
+</tbody>
+</table>
+<h5 id="logical-operators" tabindex="-1">Logical operators</h5>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">&gt;</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> id <span class="hljs-operator">&lt;</span> <span class="hljs-number">5</span>;
+</code></pre>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> id <span class="hljs-operator">=</span> <span class="hljs-number">5</span>;
+</code></pre>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">NOT</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+</code></pre>
+<h3 id="distinct-removing-duplicates" tabindex="-1">DISTINCT — Removing duplicates</h3>
+<p>Return only unique values or combinations of selected values.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> email
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:RENDER:command-card-one-row:START -->
+<main class="markdown-body command-card-section command-card-one-row-section">
+    <article>
+        
+
+        <div class="cards-flex-container">
+            <div class="cards-container">
+                <div class="card-container">
+  <div class="title-container">
+    <h2>Without DISTINCT</h2>
+  </div>
+  <div class="info-container">
+    <table class="command-table command-table-one-row">
+      <tr><td class="cmd one-row"><code class="hljs language-bash">alice@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">bob@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">alice@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">david@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">bob@example.com</code></td></tr><tr><td class="cmd one-row command-card-note"><blockquote>5 records</blockquote></td></tr>
+    </table>
+  </div>
+</div>
+<div class="card-container">
+  <div class="title-container">
+    <h2>With DISTINCT</h2>
+  </div>
+  <div class="info-container">
+    <table class="command-table command-table-one-row">
+      <tr><td class="cmd one-row"><code class="hljs language-bash">alice@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">bob@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">david@example.com</code></td></tr><tr><td class="cmd one-row command-card-note"><blockquote>3 records</blockquote></td></tr>
+    </table>
+  </div>
+</div>
+            </div>
+        </div>
+    </article>
+</main>
+<!-- DDS:RENDER:command-card-one-row:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <h3 id="join-combining-tables" tabindex="-1">JOIN — Combining tables</h3>
+<p>A <code>JOIN</code> combines rows based on a relationship between tables. The <code>ON</code> clause defines that relationship.</p>
+<p><img alt="SQL JOIN combine tables" src="support/combining_tables.webp" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Join type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">INNER JOIN</td>
+<td style="text-align: left;">Return matching records from both tables.</td>
+</tr>
+<tr>
+<td style="text-align: left;">LEFT JOIN</td>
+<td style="text-align: left;">Return all left-table records and matching right-table records.</td>
+</tr>
+<tr>
+<td style="text-align: left;">RIGHT JOIN</td>
+<td style="text-align: left;">Return all right-table records and matching left-table records.</td>
+</tr>
+<tr>
+<td style="text-align: left;">FULL OUTER JOIN</td>
+<td style="text-align: left;">Return matching and unmatched records from both tables.</td>
+</tr>
+<tr>
+<td style="text-align: left;">CROSS JOIN</td>
+<td style="text-align: left;">Return every possible combination of rows.</td>
+</tr>
+<tr>
+<td style="text-align: left;">SELF JOIN</td>
+<td style="text-align: left;">Join a table to itself using aliases.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MySQL notes:</strong> <code>JOIN</code> defaults to <code>INNER JOIN</code>. MySQL does not directly support <code>FULL OUTER JOIN</code>. A self join is a technique rather than a separate SQL keyword</p>
+<h3 id="self-join" tabindex="-1">SELF JOIN</h3>
+<p>Join a table against itself to compare its own records.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> A.email
+<span class="hljs-keyword">FROM</span> Person <span class="hljs-keyword">AS</span> A
+<span class="hljs-keyword">JOIN</span> Person <span class="hljs-keyword">AS</span> B
+<span class="hljs-keyword">ON</span> A.email <span class="hljs-operator">=</span> B.email
+<span class="hljs-keyword">WHERE</span> A.id <span class="hljs-operator">!=</span> B.id;
+</code></pre>
+<p>This is exactly the technique used in LeetCode 182.</p>
+<p>I think this is a good spot to end on, lets just call this WIP 😉</p>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:FOOTER:START -->
+<footer>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/derek-dreblow-4756134b/"
+            target="_blank">
+            <i class="fab fa-linkedin"></i>
+            LinkedIn
+        </a>
+        <a href="https://github.com/Dreblow" 
+            target="_blank">
+            <i class="fab fa-github"></i>
+            GitHub
+        </a>
+        <a href="https://leetcode.com/u/dreblow/"
+           target="_blank">
+            <img
+                src="/resources/images/brands/LeetCode/leetcode.png"
+                alt="LeetCode Logo"
+                style="width: 15px; height: 15px;">
+            LeetCode
+        </a>
+        <a href="https://www.threads.net/@derek_dre"
+           target="_blank">
+            <img
+                src="/resources/images/brands/threads/threads.png"
+                alt="Threads Logo"
+                style="width: 15px; height: 15px;">
+            Threads
+        </a>
+    </div>
+
+    <p class="copy-right"> &copy; 2024 - <span id="copyright-year"></span> Derek Dreblow, Dreblow Designs. All Rights Reserved.</p>
+
+    <script>
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>
+<!-- DDS:FOOTER:END -->
