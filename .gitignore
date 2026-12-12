@@ -14,6 +14,8 @@ local_dev/.venv/
 #ignore all MacOS .DS_Store
 **/.DS_Store
 pages/blog/.DS_Store
+pages/blog/local_py/.DS_Store
+pages/blog/local_html/.DS_Store
 
 #ignore NAS directory
 resources/media

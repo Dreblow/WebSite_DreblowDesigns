@@ -161,7 +161,7 @@ FROM Person;
 ```
 
 <!-- render: command-card-one-row -->
-#### Without DISTINCT
+## Without DISTINCT
 ```bash
 alice@example.com
 bob@example.com
@@ -172,7 +172,7 @@ bob@example.com
 > 5 records
 ```
 
-#### With DISTINCT
+## With DISTINCT
 ```bash
 alice@example.com
 bob@example.com

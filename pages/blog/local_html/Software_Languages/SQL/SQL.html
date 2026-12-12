@@ -297,22 +297,26 @@
 
         <div class="cards-flex-container">
             <div class="cards-container">
-                <h4>Without DISTINCT</h4>
-<pre><code class="language-bash">alice@example.com
-bob@example.com
-alice@example.com
-david@example.com
-bob@example.com
-
-&gt; 5 records
-</code></pre>
-<h4>With DISTINCT</h4>
-<pre><code class="language-bash">alice@example.com
-bob@example.com
-david@example.com
-
-&gt; 3 records
-</code></pre>
+                <div class="card-container">
+  <div class="title-container">
+    <h2>Without DISTINCT</h2>
+  </div>
+  <div class="info-container">
+    <table class="command-table command-table-one-row">
+      <tr><td class="cmd one-row"><code class="hljs language-bash">alice@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">bob@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">alice@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">david@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">bob@example.com</code></td></tr><tr><td class="cmd one-row command-card-note"><blockquote>5 records</blockquote></td></tr>
+    </table>
+  </div>
+</div>
+<div class="card-container">
+  <div class="title-container">
+    <h2>With DISTINCT</h2>
+  </div>
+  <div class="info-container">
+    <table class="command-table command-table-one-row">
+      <tr><td class="cmd one-row"><code class="hljs language-bash">alice@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">bob@example.com</code></td></tr><tr><td class="cmd one-row"><code class="hljs language-bash">david@example.com</code></td></tr><tr><td class="cmd one-row command-card-note"><blockquote>3 records</blockquote></td></tr>
+    </table>
+  </div>
+</div>
             </div>
         </div>
     </article>
