@@ -24,6 +24,16 @@
       "name": "pages/blog/local_markdown/Linux/linux.md",
       "path": "pages/blog/local_markdown/Linux/linux.md",
       "type": "markdown"
+    },
+    {
+      "name": "pages/blog/local_markdown/Dev/Code Standards.md",
+      "path": "pages/blog/local_markdown/Dev/Code Standards.md",
+      "type": "markdown"
+    },
+    {
+      "name": "pages/blog/local_markdown/Dev/uml.md",
+      "path": "pages/blog/local_markdown/Dev/uml.md",
+      "type": "markdown"
     }
   ]
 }

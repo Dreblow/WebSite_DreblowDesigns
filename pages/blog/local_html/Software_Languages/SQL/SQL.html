@@ -177,11 +177,198 @@
 </tr>
 </tbody>
 </table>
-<h2 id="select-and-from" tabindex="-1">SELECT and FROM</h2>
-<p>Retrieve specific columns from a table.</p>
+<h3 id="select-and-from" tabindex="-1">SELECT and FROM</h3>
+<ul>
+<li>Retrieve specific columns from a table.</li>
+</ul>
 <pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> name, email
 <span class="hljs-keyword">FROM</span> Person;
 </code></pre>
+<ul>
+<li>Retrieve all columns from a table.</li>
+</ul>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+<h3 id="as-aliases" tabindex="-1">AS — Aliases</h3>
+<p>Assign a temporary name to a table or column. This does not modify the database.</p>
+<h4 id="table-alias" tabindex="-1">Table alias</h4>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> P.email
+<span class="hljs-keyword">FROM</span> Person <span class="hljs-keyword">AS</span> P;
+</code></pre>
+<h4 id="column-alias" tabindex="-1">Column alias</h4>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> email <span class="hljs-keyword">AS</span> EmailAddress
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+<blockquote>
+<p>Aliases are particularly useful when working with multiple tables containing the same column names.</p>
+</blockquote>
+<h4 id="where-filtering" tabindex="-1">WHERE — Filtering</h4>
+<p>Filter rows based on a condition.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">&gt;</span> <span class="hljs-number">2</span>;
+</code></pre>
+<h5 id="comparison-operators" tabindex="-1">Comparison operators</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Operator</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">=</td>
+<td style="text-align: left;">Equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">!=</td>
+<td style="text-align: left;">Not equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt;&gt;</td>
+<td style="text-align: left;">Not equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;</td>
+<td style="text-align: left;">Greater than</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt;</td>
+<td style="text-align: left;">Less than</td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;=</td>
+<td style="text-align: left;">Greater than or equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">&lt;=</td>
+<td style="text-align: left;">Less than or equal to</td>
+</tr>
+<tr>
+<td style="text-align: left;">BETWEEN</td>
+<td style="text-align: left;">Within an inclusive range</td>
+</tr>
+<tr>
+<td style="text-align: left;">IN</td>
+<td style="text-align: left;">Matches a value in a collection</td>
+</tr>
+<tr>
+<td style="text-align: left;">LIKE</td>
+<td style="text-align: left;">Matches a pattern</td>
+</tr>
+<tr>
+<td style="text-align: left;">IS NULL</td>
+<td style="text-align: left;">Value is null</td>
+</tr>
+<tr>
+<td style="text-align: left;">IS NOT NULL</td>
+<td style="text-align: left;">Value is not null</td>
+</tr>
+</tbody>
+</table>
+<h5 id="logical-operators" tabindex="-1">Logical operators</h5>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">&gt;</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> id <span class="hljs-operator">&lt;</span> <span class="hljs-number">5</span>;
+</code></pre>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> id <span class="hljs-operator">=</span> <span class="hljs-number">5</span>;
+</code></pre>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span>
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">NOT</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+</code></pre>
+<h3 id="distinct-removing-duplicates" tabindex="-1">DISTINCT — Removing duplicates</h3>
+<p>Return only unique values or combinations of selected values.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> email
+<span class="hljs-keyword">FROM</span> Person;
+</code></pre>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:RENDER:command-card-one-row:START -->
+<main class="markdown-body command-card-section command-card-one-row-section">
+    <article>
+        
+
+        <div class="cards-flex-container">
+            <div class="cards-container">
+                <h4>Without DISTINCT</h4>
+<pre><code class="language-bash">alice@example.com
+bob@example.com
+alice@example.com
+david@example.com
+bob@example.com
+
+&gt; 5 records
+</code></pre>
+<h4>With DISTINCT</h4>
+<pre><code class="language-bash">alice@example.com
+bob@example.com
+david@example.com
+
+&gt; 3 records
+</code></pre>
+            </div>
+        </div>
+    </article>
+</main>
+<!-- DDS:RENDER:command-card-one-row:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <h3 id="join-combining-tables" tabindex="-1">JOIN — Combining tables</h3>
+<p>A <code>JOIN</code> combines rows based on a relationship between tables. The <code>ON</code> clause defines that relationship.</p>
+<p><img alt="SQL JOIN combine tables" src="support/combining_tables.webp" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Join type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">INNER JOIN</td>
+<td style="text-align: left;">Return matching records from both tables.</td>
+</tr>
+<tr>
+<td style="text-align: left;">LEFT JOIN</td>
+<td style="text-align: left;">Return all left-table records and matching right-table records.</td>
+</tr>
+<tr>
+<td style="text-align: left;">RIGHT JOIN</td>
+<td style="text-align: left;">Return all right-table records and matching left-table records.</td>
+</tr>
+<tr>
+<td style="text-align: left;">FULL OUTER JOIN</td>
+<td style="text-align: left;">Return matching and unmatched records from both tables.</td>
+</tr>
+<tr>
+<td style="text-align: left;">CROSS JOIN</td>
+<td style="text-align: left;">Return every possible combination of rows.</td>
+</tr>
+<tr>
+<td style="text-align: left;">SELF JOIN</td>
+<td style="text-align: left;">Join a table to itself using aliases.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MySQL notes:</strong> <code>JOIN</code> defaults to <code>INNER JOIN</code>. MySQL does not directly support <code>FULL OUTER JOIN</code>. A self join is a technique rather than a separate SQL keyword</p>
+<h3 id="self-join" tabindex="-1">SELF JOIN</h3>
+<p>Join a table against itself to compare its own records.</p>
+<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> A.email
+<span class="hljs-keyword">FROM</span> Person <span class="hljs-keyword">AS</span> A
+<span class="hljs-keyword">JOIN</span> Person <span class="hljs-keyword">AS</span> B
+<span class="hljs-keyword">ON</span> A.email <span class="hljs-operator">=</span> B.email
+<span class="hljs-keyword">WHERE</span> A.id <span class="hljs-operator">!=</span> B.id;
+</code></pre>
+<p>This is exactly the technique used in LeetCode 182.</p>
     </article>
 </main>
 <!-- DDS:RENDER:git-wiki-style-blog:END -->
