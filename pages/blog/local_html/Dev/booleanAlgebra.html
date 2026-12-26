@@ -377,6 +377,147 @@ A ⊕ B = B ⊕ A
 <p>Space complexity: O(1).</p>
 <h2 id="summary" tabindex="-1">Summary</h2>
 <p>Understanding Boolean algebra and bitwise operations can help simplify conditional logic, reduce unnecessary operations, and develop more efficient algorithms.</p>
+<hr />
+<hr />
+<h2 id="leetcode-applications" tabindex="-1">LeetCode Applications</h2>
+<p>This section contains practical examples of Boolean algebra
+and bitwise manipulation encountered throughout my LeetCode
+journey.</p>
+<p>Each example demonstrates how mathematical properties can
+be applied to solve programming problems efficiently.</p>
+<hr />
+<h3 id="190-reverse-bits" tabindex="-1">190. Reverse Bits</h3>
+<p><a href="https://leetcode.com/problems/reverse-bits/" target="_blank" rel="noopener noreferrer">LeetCode – Reverse Bits</a></p>
+<p><strong>Intuition</strong></p>
+<p>Extract each bit from the input integer, starting with the least significant bit, and reconstruct the integer in reverse order.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Left-shift the result to make room for the next bit.</li>
+<li>Use bitwise AND (<code>&amp; 1</code>) to check the least significant bit.</li>
+<li>Use bitwise OR (<code>| 1</code>) to set the bit in the result if needed.</li>
+<li>Right-shift the input to advance to the next bit.</li>
+<li>Repeat for all 32 bits.</li>
+</ol>
+<pre><code class="hljs swift"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">reverseBits</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-keyword">var</span> sol: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">var</span> val: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> n
+
+        <span class="hljs-comment">// Iterate through all 32 bits - signed</span>
+        <span class="hljs-keyword">for</span> <span class="hljs-keyword">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span><span class="hljs-operator">..&lt;</span><span class="hljs-number">32</span> {
+
+            <span class="hljs-comment">// Shift left to make room for the next bit</span>
+            sol <span class="hljs-operator">&lt;&lt;=</span> <span class="hljs-number">1</span>
+
+            <span class="hljs-comment">// Check if the least significant bit is set</span>
+            <span class="hljs-keyword">if</span> (val <span class="hljs-operator">&amp;</span> <span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-number">1</span> {
+
+                <span class="hljs-comment">// Set the least significant bit of the result</span>
+                sol <span class="hljs-operator">|=</span> <span class="hljs-number">1</span>
+            }
+
+            <span class="hljs-comment">// Shift right to process the next bit</span>
+            val <span class="hljs-operator">&gt;&gt;=</span> <span class="hljs-number">1</span>
+        }
+
+        <span class="hljs-keyword">return</span> sol
+    }
+}
+</code></pre>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(1) — exactly 32 iterations.</li>
+<li>Space: O(1) — constant auxiliary memory.</li>
+</ul>
+<p><strong>Takeaway</strong></p>
+<p>Bitwise AND extracts bits, bitwise OR sets bits, and bit shifting allows us to reposition them without converting integers into strings or arrays.</p>
+<hr />
+<h3 id="191-number-of-1-bits" tabindex="-1">191. Number of 1 Bits</h3>
+<p><a href="https://leetcode.com/problems/number-of-1-bits/" target="_blank" rel="noopener noreferrer">LeetCode – Number of 1 Bits</a></p>
+<p><strong>Intuition</strong></p>
+<p>Count the number of set bits (1s) in an integer's binary representation using two different approaches.</p>
+<p><strong>Approach 1 – Brute Force</strong></p>
+<ol>
+<li>Use bitwise AND (<code>&amp; 1</code>) to check the least significant bit.</li>
+<li>Increment the counter if the bit is set.</li>
+<li>Right-shift the integer to process the next bit.</li>
+<li>Repeat for all 32 bits.</li>
+</ol>
+<p><strong>Approach 2 – Brian Kernighan's Algorithm</strong></p>
+<ol>
+<li>Clear the lowest set bit using <code>n &amp; (n - 1)</code>.</li>
+<li>Increment the counter.</li>
+<li>Repeat until the integer becomes zero.</li>
+</ol>
+<pre><code class="hljs swift"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">hammingWeight</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-comment">// return bruteForce(n)</span>
+        <span class="hljs-keyword">return</span> brianKernighanAlgorithm(n)
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">bruteForce</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-keyword">var</span> sol: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">var</span> val: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> n
+
+        <span class="hljs-comment">// Iterate through all 32 bits</span>
+        <span class="hljs-keyword">for</span> <span class="hljs-keyword">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span><span class="hljs-operator">..&lt;</span><span class="hljs-number">32</span> {
+
+            <span class="hljs-comment">// Check if the least significant bit is set</span>
+            <span class="hljs-keyword">if</span> (val <span class="hljs-operator">&amp;</span> <span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-number">1</span> {
+                sol <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+            }
+
+            <span class="hljs-comment">// Shift right to process the next bit</span>
+            val <span class="hljs-operator">&gt;&gt;=</span> <span class="hljs-number">1</span>
+        }
+
+        <span class="hljs-keyword">return</span> sol
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">brianKernighanAlgorithm</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-keyword">var</span> sol: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">var</span> val: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> n
+
+        <span class="hljs-comment">// Continue until all set bits are cleared</span>
+        <span class="hljs-keyword">while</span> val <span class="hljs-operator">!=</span> <span class="hljs-number">0</span> {
+
+            <span class="hljs-comment">// Clear the lowest set bit</span>
+            val <span class="hljs-operator">&amp;=</span> (val <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+
+            <span class="hljs-comment">// Count the removed bit</span>
+            sol <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+        }
+
+        <span class="hljs-keyword">return</span> sol
+    }
+}
+</code></pre>
+<p><strong>Complexity</strong></p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brute Force</td>
+<td>O(32) = O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Brian Kernighan</td>
+<td>O(k)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table>
+<p>Where k is the number of set bits, bounded by 32.</p>
+<p><strong>Takeaway</strong></p>
+<p>Using <code>n &amp; (n - 1)</code> clears the lowest set bit, allowing Brian Kernighan's algorithm to iterate only through set bits rather than examining every bit individually.</p>
+<hr />
     </article>
 </main>
 <!-- DDS:RENDER:git-wiki-style-blog:END -->
