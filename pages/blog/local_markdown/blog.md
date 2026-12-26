@@ -3,7 +3,7 @@ title: Hello Blog!
 description: Welcome to Derek Dreblow's blog, inspired by project notes and step-by-step solutions for engineering, software development, and server management.
 keywords: Derek Dreblow, blog, engineering, project notes, tutorials, Ubuntu, WireGuard, FTP Server
 author: Derek Dreblow
-version: 2026-12-11
+version: 2026-12-25
 categories:
   - Introduction
 tags:
@@ -23,6 +23,7 @@ This blog was inspired by all the note taking I have done over all my projects. 
 * [Code Standards](./Dev/Code%20Standards.html)
 * [UML - Unified Modeling Language](./Dev/uml.html)
 * [Git - Maybe a cheat sheet](./Dev/git.html)
+* [Boolean Algebra – A Developer's Cheat Sheet](./Dev/)
 
 #### Linux
 * [Linux & Unix CLI Toolbox](./Linux/Linux&UnixTerminalToolbox.html)

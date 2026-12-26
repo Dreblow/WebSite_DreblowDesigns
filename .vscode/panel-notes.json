@@ -34,6 +34,11 @@
       "name": "pages/blog/local_markdown/Dev/uml.md",
       "path": "pages/blog/local_markdown/Dev/uml.md",
       "type": "markdown"
+    },
+    {
+      "name": "pages/blog/local_markdown/Dev/booleanAlgebra.md",
+      "path": "pages/blog/local_markdown/Dev/booleanAlgebra.md",
+      "type": "markdown"
     }
   ]
 }
