@@ -1,0 +1,564 @@
+<!-- DDS:HEAD:START -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A practical reference for Boolean algebra, logical operators, bitwise operations, and simplifying expressions.">
+    <meta name="author" content="Derek Dreblow">
+    <meta name="keywords" content="Boolean Algebra, Logic, Bitwise Operations, Swift, LeetCode, Computer Science">
+
+    <title>Dreblow Design - Boolean Algebra – A Developer's Cheat Sheet blog</title>
+
+    <link rel="canonical" href="https://www.dreblowdesigns.com/pages/blog/local_html/Dev/booleanAlgebra.html">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Boolean Algebra – A Developer's Cheat Sheet">
+    <meta property="og:description" content="A practical reference for Boolean algebra, logical operators, bitwise operations, and simplifying expressions.">
+    <meta property="og:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+    <meta property="og:url" content="https://www.dreblowdesigns.com/pages/blog/local_html/Dev/booleanAlgebra.html">
+    <meta property="og:type" content="website">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Boolean Algebra \u2013 A Developer's Cheat Sheet",
+      "description": "A practical reference for Boolean algebra, logical operators, bitwise operations, and simplifying expressions.",
+      "author": {
+        "@type": "Person",
+        "name": "Derek Dreblow"
+      },
+      "keywords": [
+        "Boolean Algebra",
+        "Swift",
+        "Logic",
+        "Bitwise Operations",
+        "Cheat Sheet"
+      ],
+      "articleSection": [
+        "Computer Science"
+      ],
+      "datePublished": "2026-12-25",
+      "image": "https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png",
+      "url": "https://www.dreblowdesigns.com/pages/blog/local_html/Dev/booleanAlgebra.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dreblow Designs",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png"
+        }
+      }
+    }
+    </script>
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Boolean Algebra – A Developer's Cheat Sheet">
+    <meta name="twitter:description" content="A practical reference for Boolean algebra, logical operators, bitwise operations, and simplifying expressions.">
+    <meta name="twitter:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon.svg">
+    <link rel="shortcut icon" href="https://www.dreblowdesigns.com/favicon.ico">
+    <link rel="icon" type="image/png" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.dreblowdesigns.com/resources/images/favicon_io/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Dreblow Designs">
+    <link rel="manifest" href="https://www.dreblowdesigns.com/resources/images/favicon_io/site.webmanifest">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RT1T06DM1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", "G-9RT1T06DM1");
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/resources/css/styles.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/github-dark.min.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/dds-code-theme.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/git-wiki-style-blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="/" aria-label="Home">Home</a></li>
+            <li><a href="/pages/about.html" aria-label="About">About</a></li>
+            <li><a href="/pages/contact/contact.html" aria-label="Contact">Contact</a></li>
+            <li><a href="/pages/blog/local_html/blog.html" aria-label="Blog">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- DDS:HEAD:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <p><em class="blogVersion">Version: Dec 25, 2026</em></p>
+<h1 id="boolean-algebra-a-developer-s-cheat-sheet" tabindex="-1">Boolean Algebra – A Developer's Cheat Sheet</h1>
+<p>Boolean algebra is a branch of mathematics that operates on two values: true and false, commonly represented as 1 and 0.</p>
+<p>In software engineering, Boolean algebra is useful for simplifying conditional statements, manipulating binary data, and developing efficient algorithms.</p>
+<h2 id="logical-operators" tabindex="-1">Logical Operators</h2>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Notation</th>
+<th>Swift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AND</td>
+<td>A · B</td>
+<td><code>a &amp;&amp; b</code></td>
+</tr>
+<tr>
+<td>OR</td>
+<td>A + B</td>
+<td><code>a \|\| b</code></td>
+</tr>
+<tr>
+<td>NOT</td>
+<td>¬A</td>
+<td><code>!a</code></td>
+</tr>
+<tr>
+<td>XOR</td>
+<td>A ⊕ B</td>
+<td><code>a != b</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="truth-table" tabindex="-1">Truth Table</h2>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>AND</th>
+<th>OR</th>
+<th>XOR</th>
+<th>NAND</th>
+<th>NOR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fundamental-laws" tabindex="-1">Fundamental Laws</h2>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>AND</th>
+<th>OR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>A · 1 = A</td>
+<td>A + 0 = A</td>
+</tr>
+<tr>
+<td>Domination</td>
+<td>A · 0 = 0</td>
+<td>A + 1 = 1</td>
+</tr>
+<tr>
+<td>Idempotent</td>
+<td>A · A = A</td>
+<td>A + A = A</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>A · ¬A = 0</td>
+<td>A + ¬A = 1</td>
+</tr>
+<tr>
+<td>Commutative</td>
+<td>A · B = B · A</td>
+<td>A + B = B + A</td>
+</tr>
+<tr>
+<td>Absorption</td>
+<td>A · (A + B) = A</td>
+<td>A + (A · B) = A</td>
+</tr>
+</tbody>
+</table>
+<h3 id="double-negation" tabindex="-1">Double Negation</h3>
+<pre><code class="hljs text">¬(¬A) = A
+</code></pre>
+<h3 id="associative-laws" tabindex="-1">Associative Laws</h3>
+<pre><code class="hljs text">(A · B) · C = A · (B · C)
+(A + B) + C = A + (B + C)
+</code></pre>
+<h3 id="distributive-laws" tabindex="-1">Distributive Laws</h3>
+<pre><code class="hljs text">A · (B + C) = (A · B) + (A · C)
+A + (B · C) = (A + B) · (A + C)
+</code></pre>
+<h2 id="de-morgan-s-laws" tabindex="-1">De Morgan's Laws</h2>
+<p>De Morgan's laws allow logical expressions to be rewritten by distributing negation and reversing the operator.</p>
+<pre><code class="hljs text">¬(A · B) = ¬A + ¬B
+¬(A + B) = ¬A · ¬B
+</code></pre>
+<p>In Swift:</p>
+<pre><code class="hljs swift"><span class="hljs-operator">!</span>(a <span class="hljs-operator">&amp;&amp;</span> b) <span class="hljs-operator">==</span> (<span class="hljs-operator">!</span>a <span class="hljs-operator">||</span> <span class="hljs-operator">!</span>b)
+<span class="hljs-operator">!</span>(a <span class="hljs-operator">||</span> b) <span class="hljs-operator">==</span> (<span class="hljs-operator">!</span>a <span class="hljs-operator">&amp;&amp;</span> <span class="hljs-operator">!</span>b)
+</code></pre>
+<h2 id="simplifying-conditional-statements" tabindex="-1">Simplifying Conditional Statements</h2>
+<p>Before:</p>
+<pre><code class="hljs swift"><span class="hljs-keyword">if</span> a <span class="hljs-operator">||</span> (a <span class="hljs-operator">&amp;&amp;</span> b) {
+    <span class="hljs-comment">// Perform operation</span>
+}
+</code></pre>
+<p>After applying the absorption law:</p>
+<pre><code class="hljs swift"><span class="hljs-keyword">if</span> a {
+    <span class="hljs-comment">// Perform operation</span>
+}
+</code></pre>
+<p>Both expressions produce the same Boolean result.</p>
+<h2 id="bitwise-operators-in-swift" tabindex="-1">Bitwise Operators in Swift</h2>
+<p>Unlike logical operators, bitwise operators operate on individual bits within an integer.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>AND</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>OR</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>XOR</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>NOT</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Left shift</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Right shift</td>
+</tr>
+</tbody>
+</table>
+<h3 id="binary-example" tabindex="-1">Binary Example</h3>
+<pre><code class="hljs text">A       = 1100
+B       = 1010
+----------------
+A AND B = 1000
+A OR  B = 1110
+A XOR B = 0110
+</code></pre>
+<h2 id="xor-properties" tabindex="-1">XOR Properties</h2>
+<p>XOR has several useful properties when developing algorithms.</p>
+<pre><code class="hljs text">A ⊕ 0 = A
+A ⊕ A = 0
+A ⊕ B = B ⊕ A
+(A ⊕ B) ⊕ B = A
+</code></pre>
+<p>XOR can be used to cancel duplicate values, toggle bits, and identify differences between binary values.</p>
+<h2 id="common-bitwise-operations" tabindex="-1">Common Bitwise Operations</h2>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n &amp; 1</code></td>
+<td>Check the least significant bit</td>
+</tr>
+<tr>
+<td><code>n &amp; (n - 1)</code></td>
+<td>Clear the lowest set bit</td>
+</tr>
+<tr>
+<td><code>n &amp; (1 &lt;&lt; i)</code></td>
+<td>Check bit at position i</td>
+</tr>
+<tr>
+<td><code>n \| (1 &lt;&lt; i)</code></td>
+<td>Set bit at position i</td>
+</tr>
+<tr>
+<td><code>n &amp; ~(1 &lt;&lt; i)</code></td>
+<td>Clear bit at position i</td>
+</tr>
+<tr>
+<td><code>n ^ (1 &lt;&lt; i)</code></td>
+<td>Toggle bit at position i</td>
+</tr>
+</tbody>
+</table>
+<h2 id="common-algorithm-applications" tabindex="-1">Common Algorithm Applications</h2>
+<h3 id="determine-whether-a-number-is-odd" tabindex="-1">Determine Whether a Number Is Odd</h3>
+<pre><code class="hljs swift">(n <span class="hljs-operator">&amp;</span> <span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-number">1</span>
+</code></pre>
+<h3 id="determine-whether-a-number-is-a-power-of-two" tabindex="-1">Determine Whether a Number Is a Power of Two</h3>
+<pre><code class="hljs swift">n <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span> <span class="hljs-operator">&amp;&amp;</span> (n <span class="hljs-operator">&amp;</span> (n <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)) <span class="hljs-operator">==</span> <span class="hljs-number">0</span>
+</code></pre>
+<h3 id="count-set-bits" tabindex="-1">Count Set Bits</h3>
+<p>Brian Kernighan's algorithm removes the lowest set bit during each iteration.</p>
+<pre><code class="hljs swift"><span class="hljs-keyword">var</span> count <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+<span class="hljs-keyword">var</span> value <span class="hljs-operator">=</span> n
+
+<span class="hljs-keyword">while</span> value <span class="hljs-operator">!=</span> <span class="hljs-number">0</span> {
+    value <span class="hljs-operator">&amp;=</span> (value <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+    count <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+}
+</code></pre>
+<p>This implementation assumes a nonnegative integer input.</p>
+<p>Time complexity: O(k), where k is the number of set bits.</p>
+<p>Space complexity: O(1).</p>
+<h2 id="summary" tabindex="-1">Summary</h2>
+<p>Understanding Boolean algebra and bitwise operations can help simplify conditional logic, reduce unnecessary operations, and develop more efficient algorithms.</p>
+<hr />
+<hr />
+<h2 id="leetcode-applications" tabindex="-1">LeetCode Applications</h2>
+<p>This section contains practical examples of Boolean algebra
+and bitwise manipulation encountered throughout my LeetCode
+journey.</p>
+<p>Each example demonstrates how mathematical properties can
+be applied to solve programming problems efficiently.</p>
+<hr />
+<h3 id="190-reverse-bits" tabindex="-1">190. Reverse Bits</h3>
+<p><a href="https://leetcode.com/problems/reverse-bits/" target="_blank" rel="noopener noreferrer">LeetCode – Reverse Bits</a></p>
+<p><strong>Intuition</strong></p>
+<p>Extract each bit from the input integer, starting with the least significant bit, and reconstruct the integer in reverse order.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Left-shift the result to make room for the next bit.</li>
+<li>Use bitwise AND (<code>&amp; 1</code>) to check the least significant bit.</li>
+<li>Use bitwise OR (<code>| 1</code>) to set the bit in the result if needed.</li>
+<li>Right-shift the input to advance to the next bit.</li>
+<li>Repeat for all 32 bits.</li>
+</ol>
+<pre><code class="hljs swift"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">reverseBits</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-keyword">var</span> sol: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">var</span> val: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> n
+
+        <span class="hljs-comment">// Iterate through all 32 bits - signed</span>
+        <span class="hljs-keyword">for</span> <span class="hljs-keyword">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span><span class="hljs-operator">..&lt;</span><span class="hljs-number">32</span> {
+
+            <span class="hljs-comment">// Shift left to make room for the next bit</span>
+            sol <span class="hljs-operator">&lt;&lt;=</span> <span class="hljs-number">1</span>
+
+            <span class="hljs-comment">// Check if the least significant bit is set</span>
+            <span class="hljs-keyword">if</span> (val <span class="hljs-operator">&amp;</span> <span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-number">1</span> {
+
+                <span class="hljs-comment">// Set the least significant bit of the result</span>
+                sol <span class="hljs-operator">|=</span> <span class="hljs-number">1</span>
+            }
+
+            <span class="hljs-comment">// Shift right to process the next bit</span>
+            val <span class="hljs-operator">&gt;&gt;=</span> <span class="hljs-number">1</span>
+        }
+
+        <span class="hljs-keyword">return</span> sol
+    }
+}
+</code></pre>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(1) — exactly 32 iterations.</li>
+<li>Space: O(1) — constant auxiliary memory.</li>
+</ul>
+<p><strong>Takeaway</strong></p>
+<p>Bitwise AND extracts bits, bitwise OR sets bits, and bit shifting allows us to reposition them without converting integers into strings or arrays.</p>
+<hr />
+<h3 id="191-number-of-1-bits" tabindex="-1">191. Number of 1 Bits</h3>
+<p><a href="https://leetcode.com/problems/number-of-1-bits/" target="_blank" rel="noopener noreferrer">LeetCode – Number of 1 Bits</a></p>
+<p><strong>Intuition</strong></p>
+<p>Count the number of set bits (1s) in an integer's binary representation using two different approaches.</p>
+<p><strong>Approach 1 – Brute Force</strong></p>
+<ol>
+<li>Use bitwise AND (<code>&amp; 1</code>) to check the least significant bit.</li>
+<li>Increment the counter if the bit is set.</li>
+<li>Right-shift the integer to process the next bit.</li>
+<li>Repeat for all 32 bits.</li>
+</ol>
+<p><strong>Approach 2 – Brian Kernighan's Algorithm</strong></p>
+<ol>
+<li>Clear the lowest set bit using <code>n &amp; (n - 1)</code>.</li>
+<li>Increment the counter.</li>
+<li>Repeat until the integer becomes zero.</li>
+</ol>
+<pre><code class="hljs swift"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> {
+    <span class="hljs-keyword">func</span> <span class="hljs-title function_">hammingWeight</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-comment">// return bruteForce(n)</span>
+        <span class="hljs-keyword">return</span> brianKernighanAlgorithm(n)
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">bruteForce</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-keyword">var</span> sol: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">var</span> val: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> n
+
+        <span class="hljs-comment">// Iterate through all 32 bits</span>
+        <span class="hljs-keyword">for</span> <span class="hljs-keyword">_</span> <span class="hljs-keyword">in</span> <span class="hljs-number">0</span><span class="hljs-operator">..&lt;</span><span class="hljs-number">32</span> {
+
+            <span class="hljs-comment">// Check if the least significant bit is set</span>
+            <span class="hljs-keyword">if</span> (val <span class="hljs-operator">&amp;</span> <span class="hljs-number">1</span>) <span class="hljs-operator">==</span> <span class="hljs-number">1</span> {
+                sol <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+            }
+
+            <span class="hljs-comment">// Shift right to process the next bit</span>
+            val <span class="hljs-operator">&gt;&gt;=</span> <span class="hljs-number">1</span>
+        }
+
+        <span class="hljs-keyword">return</span> sol
+    }
+
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">brianKernighanAlgorithm</span>(<span class="hljs-keyword">_</span> <span class="hljs-params">n</span>: <span class="hljs-type">Int</span>) -&gt; <span class="hljs-type">Int</span> {
+        <span class="hljs-keyword">var</span> sol: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">var</span> val: <span class="hljs-type">Int</span> <span class="hljs-operator">=</span> n
+
+        <span class="hljs-comment">// Continue until all set bits are cleared</span>
+        <span class="hljs-keyword">while</span> val <span class="hljs-operator">!=</span> <span class="hljs-number">0</span> {
+
+            <span class="hljs-comment">// Clear the lowest set bit</span>
+            val <span class="hljs-operator">&amp;=</span> (val <span class="hljs-operator">-</span> <span class="hljs-number">1</span>)
+
+            <span class="hljs-comment">// Count the removed bit</span>
+            sol <span class="hljs-operator">+=</span> <span class="hljs-number">1</span>
+        }
+
+        <span class="hljs-keyword">return</span> sol
+    }
+}
+</code></pre>
+<p><strong>Complexity</strong></p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brute Force</td>
+<td>O(32) = O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Brian Kernighan</td>
+<td>O(k)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table>
+<p>Where k is the number of set bits, bounded by 32.</p>
+<p><strong>Takeaway</strong></p>
+<p>Using <code>n &amp; (n - 1)</code> clears the lowest set bit, allowing Brian Kernighan's algorithm to iterate only through set bits rather than examining every bit individually.</p>
+<hr />
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:FOOTER:START -->
+<footer>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/derek-dreblow-4756134b/"
+            target="_blank">
+            <i class="fab fa-linkedin"></i>
+            LinkedIn
+        </a>
+        <a href="https://github.com/Dreblow" 
+            target="_blank">
+            <i class="fab fa-github"></i>
+            GitHub
+        </a>
+        <a href="https://leetcode.com/u/dreblow/"
+           target="_blank">
+            <img
+                src="/resources/images/brands/LeetCode/leetcode.png"
+                alt="LeetCode Logo"
+                style="width: 15px; height: 15px;">
+            LeetCode
+        </a>
+        <a href="https://www.threads.net/@derek_dre"
+           target="_blank">
+            <img
+                src="/resources/images/brands/threads/threads.png"
+                alt="Threads Logo"
+                style="width: 15px; height: 15px;">
+            Threads
+        </a>
+    </div>
+
+    <p class="copy-right"> &copy; 2024 - <span id="copyright-year"></span> Derek Dreblow, Dreblow Designs. All Rights Reserved.</p>
+
+    <script>
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>
+<!-- DDS:FOOTER:END -->
