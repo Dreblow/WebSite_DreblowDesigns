@@ -110,7 +110,7 @@ source .venv/bin/activate
 Run the blog generator from root:
 
 ```bash
-python pages/blog/local_py/main.py
+npm run build_blog
 ```
 
 ---
