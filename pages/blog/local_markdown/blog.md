@@ -23,7 +23,7 @@ This blog was inspired by all the note taking I have done over all my projects. 
 * [Code Standards](./Dev/Code%20Standards.html)
 * [UML - Unified Modeling Language](./Dev/uml.html)
 * [Git - Maybe a cheat sheet](./Dev/git.html)
-* [Boolean Algebra – A Developer's Cheat Sheet](./Dev/booleanalgebra.html)
+* [Boolean Algebra – A Developer's Cheat Sheet](./Dev/BooleanAlgebra.html)
 
 #### Linux
 * [Linux & Unix CLI Toolbox](./Linux/Linux&UnixTerminalToolbox.html)
