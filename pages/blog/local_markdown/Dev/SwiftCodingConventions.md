@@ -18,13 +18,13 @@ tags:
 
 > **Early draft · December 28, 2026**
 >
-> This edition contains five requirements. Most sections are still open. Only numbered rules apply during code review.
+> This edition is WIP (of course). Many sections are still open. Only numbered rules apply during code review.
 
 ## Scope
 
 Use this guide when writing or reviewing Swift code for Dreblow Designs. The architecture and styling rules apply to application interfaces. The source organization and property rules apply wherever the corresponding Swift constructs appear.
 
-Each rule has a stable identifier so a review can cite a specific convention even as the guide grows. For example, `PROP-02` refers to accessor formatting. Identifiers such as `RIB-04` in code examples refer to features in a project’s Software Requirements Document (SRD).
+Each rule has a stable identifier so a review can cite a specific convention even as the guide grows. For example, `PROP-02` refers to accessor formatting. Identifiers such as `RIB-04` in code examples refer to features in a project's Software Requirements Document (SRD).
 
 ## Current requirements
 
@@ -32,9 +32,10 @@ Each rule has a stable identifier so a review can cite a specific convention eve
 | --- | --- |
 | ARCH-01 | Separate application data, view model access, and temporary view state. |
 | ORG-01 | Group related declarations under descriptive section headings. |
+| ORG-02 | Maintain consistent spacing between logical sections. |
 | PROP-01 | Declare both accessors for read-write computed properties. |
 | PROP-02 | Format each accessor independently. |
-| UI-01 | Centralize shared styling constants. |
+| NM-01 | Standardize constant naming and eliminate magic numbers. | |
 
 ## Design principles
 
@@ -44,7 +45,7 @@ Prefer explicit syntax when it makes behavior easier to follow. Favor readabilit
 
 ### ARCH-01 — Assign state ownership by layer
 
-Follow Model-View-ViewModel (MVVM). Give each value a single owner. The below example describes fill button with a default color.
+Follow Model-View-ViewModel (MVVM). Give each value a single owner. The following example illustrates the separation of responsibilities for a fill button with a default color.
 
 | Layer | Responsibility | Example |
 | --- | --- | --- |
@@ -58,13 +59,13 @@ For example, a change to the fill color should survive the button disappearing a
 
 ### ORG-01 — Group declarations by responsibility
 
-Use `// MARK: -` to separate logical sections. When a section implements an SRD requirement, include its identifier and title in the heading. Separate them with an em dash and leave one blank line before the first declaration.
+Use `// MARK: -` to separate logical sections. When a section implements an SRD requirement, include its identifier and title in the heading. Separate them with an em dash. Follow the spacing conventions defined in `ORG-02`.
 
 ```swift
 // MARK: - RIB-04 — Text Alignment
 ```
 
-For code without a corresponding micro specifc SRD requirement, use the standard class layout when more than 20 lines are consumed:
+For code without a corresponding micro specific SRD requirement, use the standard class layout when more than 20 lines are consumed:
 
 ```swift
 // MARK: - Private Constants
@@ -105,12 +106,10 @@ For code without a corresponding micro specifc SRD requirement, use the standard
 // MARK: - Extensions
 ```
 
-## Properties
+### ORG-02 — Spacing
 
-### PROP-01 — Spacing
-
-* There is no spacing between `// MARK:` and the proceeding call
-* All `// MARK:` has 2 spaces between the next `// MARK:`
+* Do not insert a blank line between a `// MARK: -` heading and its first declaration.
+* Insert exactly two blank lines between the final declaration of a section and the next `// MARK: -` heading.
 
 ```swift
 // MARK: - Private Constants
@@ -122,7 +121,9 @@ public let PUBLIC_STANDARD_GRAVITY : Double = 9.8 // m/s^2
 ```
 
 
-### PROP-02 — Declare read-write accessors explicitly
+## Properties
+
+### PROP-01 — Declare read-write accessors explicitly
 
 Write both `get` and `set` for a read-write computed property, including one that forwards directly to the model. This rule does not require a setter on a read-only property.
 
@@ -135,7 +136,7 @@ var textAlignment: RibbonTextAlignment {
 ```
 
 
-### PROP-03 — Format each accessor independently
+### PROP-02 — Format each accessor independently
 
 Keep a simple read or assignment on one line, including the braces. Expand an accessor when it contains multiple statements or complex logic. Place each statement on its own line.
 
@@ -156,9 +157,10 @@ The getter reads a single value. The setter updates the selection mode and reset
 
 ### NM-01 — Constants
 
-* Regardless of `Private`/`Internal`/`Public` - all constants will be capitalized with underscored between words.
-* It's ideal to have units next to the constants
-* No magic numbers. If a number is needed, either a constant or a default constant in a model class. 
+* Use `UPPER_SNAKE_CASE` for named constants regardless of access level.
+* Separate words with a single underscore.
+* Document engineering units using an inline comment where applicable.
+* Avoid magic numbers. Define reusable numeric values as named constants or establish default values within Model classes.
 
 ```swift
 private let STANDARD_GRAVITY : Double = 9.80665 // m/s^2

@@ -1,0 +1,382 @@
+<!-- DDS:HEAD:START -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Coding conventions for Swift projects at Dreblow Designs. This draft covers MVVM, source organization, computed properties, and shared styling.">
+    <meta name="author" content="Derek Dreblow">
+    <meta name="keywords" content="Swift, SwiftUI, MVVM, Swift Style Guide, Coding Conventions, Dreblow Designs">
+
+    <title>Dreblow Design - Dreblow Designs Swift Style Guide blog</title>
+
+    <link rel="canonical" href="https://www.dreblowdesigns.com/pages/blog/local_html/Dev/SwiftCodingConventions.html">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Dreblow Designs Swift Style Guide">
+    <meta property="og:description" content="Coding conventions for Swift projects at Dreblow Designs. This draft covers MVVM, source organization, computed properties, and shared styling.">
+    <meta property="og:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+    <meta property="og:url" content="https://www.dreblowdesigns.com/pages/blog/local_html/Dev/SwiftCodingConventions.html">
+    <meta property="og:type" content="website">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Dreblow Designs Swift Style Guide",
+      "description": "Coding conventions for Swift projects at Dreblow Designs. This draft covers MVVM, source organization, computed properties, and shared styling.",
+      "author": {
+        "@type": "Person",
+        "name": "Derek Dreblow"
+      },
+      "keywords": [
+        "Swift",
+        "SwiftUI",
+        "MVVM",
+        "Coding Conventions"
+      ],
+      "articleSection": [
+        "Swift"
+      ],
+      "datePublished": "2026-12-28",
+      "image": "https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png",
+      "url": "https://www.dreblowdesigns.com/pages/blog/local_html/Dev/SwiftCodingConventions.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dreblow Designs",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png"
+        }
+      }
+    }
+    </script>
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dreblow Designs Swift Style Guide">
+    <meta name="twitter:description" content="Coding conventions for Swift projects at Dreblow Designs. This draft covers MVVM, source organization, computed properties, and shared styling.">
+    <meta name="twitter:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon.svg">
+    <link rel="shortcut icon" href="https://www.dreblowdesigns.com/favicon.ico">
+    <link rel="icon" type="image/png" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.dreblowdesigns.com/resources/images/favicon_io/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Dreblow Designs">
+    <link rel="manifest" href="https://www.dreblowdesigns.com/resources/images/favicon_io/site.webmanifest">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RT1T06DM1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", "G-9RT1T06DM1");
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/resources/css/styles.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/github-dark.min.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/dds-code-theme.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/git-wiki-style-blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="/" aria-label="Home">Home</a></li>
+            <li><a href="/pages/about.html" aria-label="About">About</a></li>
+            <li><a href="/pages/contact/contact.html" aria-label="Contact">Contact</a></li>
+            <li><a href="/pages/blog/local_html/blog.html" aria-label="Blog">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- DDS:HEAD:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <p><em class="blogVersion">Version: Dec 28, 2026</em></p>
+<h1 id="dreblow-designs-swift-style-guide" tabindex="-1">Dreblow Designs Swift Style Guide</h1>
+<blockquote>
+<p><strong>Early draft · December 28, 2026</strong></p>
+<p>This edition is WIP (of course). Many sections are still open. Only numbered rules apply during code review.</p>
+</blockquote>
+<h2 id="scope" tabindex="-1">Scope</h2>
+<p>Use this guide when writing or reviewing Swift code for Dreblow Designs. The architecture and styling rules apply to application interfaces. The source organization and property rules apply wherever the corresponding Swift constructs appear.</p>
+<p>Each rule has a stable identifier so a review can cite a specific convention even as the guide grows. For example, <code>PROP-02</code> refers to accessor formatting. Identifiers such as <code>RIB-04</code> in code examples refer to features in a project's Software Requirements Document (SRD).</p>
+<h2 id="current-requirements" tabindex="-1">Current requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARCH-01</td>
+<td>Separate application data, view model access, and temporary view state.</td>
+</tr>
+<tr>
+<td>ORG-01</td>
+<td>Group related declarations under descriptive section headings.</td>
+</tr>
+<tr>
+<td>ORG-02</td>
+<td>Maintain consistent spacing between logical sections.</td>
+</tr>
+<tr>
+<td>PROP-01</td>
+<td>Declare both accessors for read-write computed properties.</td>
+</tr>
+<tr>
+<td>PROP-02</td>
+<td>Format each accessor independently.</td>
+</tr>
+<tr>
+<td>NM-01</td>
+<td>Standardize constant naming and eliminate magic numbers.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-principles" tabindex="-1">Design principles</h2>
+<p>Prefer explicit syntax when it makes behavior easier to follow. Favor readability over brevity. Introduce an abstraction once the code shows which behavior it needs to share.</p>
+<h2 id="architecture" tabindex="-1">Architecture</h2>
+<h3 id="arch-01-assign-state-ownership-by-layer" tabindex="-1">ARCH-01 — Assign state ownership by layer</h3>
+<p>Follow Model-View-ViewModel (MVVM). Give each value a single owner. The following example illustrates the separation of responsibilities for a fill button with a default color.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>Store application data and define its default values.</td>
+<td>A shape’s fill color and its initial value.</td>
+</tr>
+<tr>
+<td>ViewModel</td>
+<td>Expose model data through computed properties and coordinate related updates.</td>
+<td>A <code>fillColor</code> property that reads and writes the model.</td>
+</tr>
+<tr>
+<td>View</td>
+<td>Own temporary presentation state.</td>
+<td>Whether the pointer is hovering over the fill button.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, a change to the fill color should survive the button disappearing and reappearing. The button’s hover state can disappear with it.</p>
+<h2 id="source-organization" tabindex="-1">Source organization</h2>
+<h3 id="org-01-group-declarations-by-responsibility" tabindex="-1">ORG-01 — Group declarations by responsibility</h3>
+<p>Use <code>// MARK: -</code> to separate logical sections. When a section implements an SRD requirement, include its identifier and title in the heading. Separate them with an em dash. Follow the spacing conventions defined in <code>ORG-02</code>.</p>
+<pre><code class="hljs swift"><span class="hljs-comment">// MARK: - RIB-04 — Text Alignment</span>
+</code></pre>
+<p>For code without a corresponding micro specific SRD requirement, use the standard class layout when more than 20 lines are consumed:</p>
+<pre><code class="hljs swift"><span class="hljs-comment">// MARK: - Private Constants</span>
+<span class="hljs-comment">// MARK: - Public Constants</span>
+
+<span class="hljs-comment">// MARK: - Private Stored Properties</span>
+<span class="hljs-comment">// MARK: - Public Stored Properties</span>
+
+<span class="hljs-comment">// MARK: - Private Initializers</span>
+<span class="hljs-comment">// MARK: - Public Initializers</span>
+<span class="hljs-comment">// MARK: - Deinitializer</span>
+
+<span class="hljs-comment">// MARK: - Type Aliases</span>
+<span class="hljs-comment">// MARK: - Event Handlers</span>
+
+<span class="hljs-comment">// MARK: - Private Enums</span>
+<span class="hljs-comment">// MARK: - Public Enums</span>
+
+<span class="hljs-comment">// MARK: - Protocol Conformance</span>
+
+<span class="hljs-comment">// MARK: - Private Computed Properties</span>
+<span class="hljs-comment">// MARK: - Public Computed Properties</span>
+
+<span class="hljs-comment">// MARK: - Private Subscripts</span>
+<span class="hljs-comment">// MARK: - Public Subscripts</span>
+
+<span class="hljs-comment">// MARK: - Public Static Methods</span>
+<span class="hljs-comment">// MARK: - Public Methods</span>
+<span class="hljs-comment">// MARK: - Private Static Methods</span>
+<span class="hljs-comment">// MARK: - Private Methods</span>
+
+<span class="hljs-comment">// MARK: - Private Nested Structures</span>
+<span class="hljs-comment">// MARK: - Public Nested Structures</span>
+
+<span class="hljs-comment">// MARK: - Private Nested Classes</span>
+<span class="hljs-comment">// MARK: - Public Nested Classes</span>
+
+<span class="hljs-comment">// MARK: - Extensions</span>
+</code></pre>
+<h3 id="org-02-spacing" tabindex="-1">ORG-02 — Spacing</h3>
+<ul>
+<li>Do not insert a blank line between a <code>// MARK: -</code> heading and its first declaration.</li>
+<li>Insert exactly two blank lines between the final declaration of a section and the next <code>// MARK: -</code> heading.</li>
+</ul>
+<pre><code class="hljs swift"><span class="hljs-comment">// MARK: - Private Constants</span>
+<span class="hljs-keyword">private</span> <span class="hljs-keyword">let</span> <span class="hljs-type">STANDARD_GRAVITY</span> : <span class="hljs-type">Double</span> <span class="hljs-operator">=</span> <span class="hljs-number">9.80665</span> <span class="hljs-comment">// m/s^2</span>
+
+
+<span class="hljs-comment">// MARK: - Public Constants</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">let</span> <span class="hljs-type">PUBLIC_STANDARD_GRAVITY</span> : <span class="hljs-type">Double</span> <span class="hljs-operator">=</span> <span class="hljs-number">9.8</span> <span class="hljs-comment">// m/s^2</span>
+</code></pre>
+<h2 id="properties" tabindex="-1">Properties</h2>
+<h3 id="prop-01-declare-read-write-accessors-explicitly" tabindex="-1">PROP-01 — Declare read-write accessors explicitly</h3>
+<p>Write both <code>get</code> and <code>set</code> for a read-write computed property, including one that forwards directly to the model. This rule does not require a setter on a read-only property.</p>
+<pre><code class="hljs swift"><span class="hljs-comment">// MARK: - RIB-04 — Text Alignment</span>
+<span class="hljs-keyword">var</span> textAlignment: <span class="hljs-type">RibbonTextAlignment</span> {
+    <span class="hljs-keyword">get</span> { model.textAlignment }
+    <span class="hljs-keyword">set</span> { model.textAlignment <span class="hljs-operator">=</span> newValue }
+}
+</code></pre>
+<h3 id="prop-02-format-each-accessor-independently" tabindex="-1">PROP-02 — Format each accessor independently</h3>
+<p>Keep a simple read or assignment on one line, including the braces. Expand an accessor when it contains multiple statements or complex logic. Place each statement on its own line.</p>
+<pre><code class="hljs swift"><span class="hljs-comment">// MARK: - RIB-05 — Drawing Tools</span>
+<span class="hljs-keyword">var</span> selectedTool: <span class="hljs-type">RibbonSelectionMode</span> {
+    <span class="hljs-keyword">get</span> { model.selectionMode }
+    <span class="hljs-keyword">set</span> {
+        model.selectionMode <span class="hljs-operator">=</span> newValue
+        model.selectedTool <span class="hljs-operator">=</span> .areaSelection
+    }
+}
+</code></pre>
+<p>The getter reads a single value. The setter updates the selection mode and resets the drawing tool. Only the setter expands.</p>
+<h2 id="naming" tabindex="-1">Naming</h2>
+<h3 id="nm-01-constants" tabindex="-1">NM-01 — Constants</h3>
+<ul>
+<li>Use <code>UPPER_SNAKE_CASE</code> for named constants regardless of access level.</li>
+<li>Separate words with a single underscore.</li>
+<li>Document engineering units using an inline comment where applicable.</li>
+<li>Avoid magic numbers. Define reusable numeric values as named constants or establish default values within Model classes.</li>
+</ul>
+<pre><code class="hljs swift"><span class="hljs-keyword">private</span> <span class="hljs-keyword">let</span> <span class="hljs-type">STANDARD_GRAVITY</span> : <span class="hljs-type">Double</span> <span class="hljs-operator">=</span> <span class="hljs-number">9.80665</span> <span class="hljs-comment">// m/s^2</span>
+</code></pre>
+<hr />
+<h2 id="planned-sections" tabindex="-1">Planned sections</h2>
+<p>The following topics have no requirements yet. The questions define the scope of future revisions.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Open questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files and modules</td>
+<td>When should a type or extension move into its own file? How should imports be grouped?</td>
+</tr>
+<tr>
+<td>Formatting</td>
+<td>Which indentation, line wrapping, whitespace, and trailing comma conventions apply?</td>
+</tr>
+<tr>
+<td>Access control</td>
+<td>Which declarations should be visible outside a type, file, or module?</td>
+</tr>
+<tr>
+<td>Types and protocols</td>
+<td>When should a design use a structure, class, enumeration, or protocol?</td>
+</tr>
+<tr>
+<td>Initialization</td>
+<td>How should initializers express required inputs, dependencies, and failure?</td>
+</tr>
+<tr>
+<td>Functions and closures</td>
+<td>How should signatures, trailing closures, and capture lists be formatted?</td>
+</tr>
+<tr>
+<td>Optionals and control flow</td>
+<td>When should code use optional binding, early returns, or a fallback value?</td>
+</tr>
+<tr>
+<td>Error handling</td>
+<td>Where should errors be thrown, translated, handled, or presented to the user?</td>
+</tr>
+<tr>
+<td>Memory management</td>
+<td>How should ownership and closure lifetimes be expressed?</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td>How should code express actor isolation, task ownership, and cancellation?</td>
+</tr>
+<tr>
+<td>SwiftUI</td>
+<td>When should a view be split into components? How should bindings and modifiers be organized?</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>Which APIs need documentation comments? When should comments explain design decisions?</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>How should tests be named, organized, and supplied with test data?</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>Which rules can a formatter or linter enforce consistently?</td>
+</tr>
+</tbody>
+</table>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:FOOTER:START -->
+<footer>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/derek-dreblow-4756134b/"
+            target="_blank">
+            <i class="fab fa-linkedin"></i>
+            LinkedIn
+        </a>
+        <a href="https://github.com/Dreblow" 
+            target="_blank">
+            <i class="fab fa-github"></i>
+            GitHub
+        </a>
+        <a href="https://leetcode.com/u/dreblow/"
+           target="_blank">
+            <img
+                src="/resources/images/brands/LeetCode/leetcode.png"
+                alt="LeetCode Logo"
+                style="width: 15px; height: 15px;">
+            LeetCode
+        </a>
+        <a href="https://www.threads.net/@derek_dre"
+           target="_blank">
+            <img
+                src="/resources/images/brands/threads/threads.png"
+                alt="Threads Logo"
+                style="width: 15px; height: 15px;">
+            Threads
+        </a>
+    </div>
+
+    <p class="copy-right"> &copy; 2024 - <span id="copyright-year"></span> Derek Dreblow, Dreblow Designs. All Rights Reserved.</p>
+
+    <script>
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>
+<!-- DDS:FOOTER:END -->
