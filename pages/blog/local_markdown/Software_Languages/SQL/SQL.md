@@ -3,7 +3,7 @@ title: SQL Cheat Sheet
 description: Tips and tricks for SQL
 keywords: SQL, Guide, How-to
 author: Derek Dreblow
-version: 2026-12-11
+version: 2026-12-28
 categories:
   - SQL
 tags:
@@ -199,17 +199,18 @@ A `JOIN` combines rows based on a relationship between tables. The `ON` clause d
 
 **MySQL notes:** `JOIN` defaults to `INNER JOIN`. MySQL does not directly support `FULL OUTER JOIN`. A self join is a technique rather than a separate SQL keyword
 
-### SELF JOIN
-Join a table against itself to compare its own records.
+---
+---
 
-```SQL
-SELECT A.email
-FROM Person AS A
-JOIN Person AS B
-ON A.email = B.email
-WHERE A.id != B.id;
-```
+## LeetCode Applications
 
-This is exactly the technique used in LeetCode 182.
+This section contains practical examples of SQL
+questions encountered throughout my LeetCode
+journey.
 
-I think this is a good spot to end on, lets just call this WIP 😉
+Each example demonstrates how mathematical properties can
+be applied to solve programming problems efficiently.
+
+---
+
+### 175. Combine Two Tables
