@@ -72,7 +72,7 @@ body {
     display: flex;
     flex-direction: column;
     font-family: Arial, sans-serif;
-    background-color: #000; /* Black background for the entire page */
+    background-color: #0c1013; /* Black background for the entire page */
     color: #fff; /* White text as default color */
     min-height: 100vh; /* Ensure body takes full height */
 }
@@ -183,13 +183,6 @@ header nav ul li a {
     font-size: 18px;
     line-height: 1.6;
     margin-bottom: 20px;
-}
-
-/* Contact Section Styling */
-#contact {
-    background-color: #000; /* Black background */
-    padding: 60px 20px;
-    text-align: center;
 }
 
 /* Form Styling */
