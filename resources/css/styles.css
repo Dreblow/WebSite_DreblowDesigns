@@ -162,13 +162,7 @@ header nav ul li a {
     font-size: 1.2em;
 }
 
-/* About Section Styling */
-#about {
-    justify-content: center;
-    background-color: #000; /* Keeps the background black */
-}
-
-/* White Content Box for About Section and Contact Form */
+/* Shared content box used by the contact form */
 .content-box {
     background-color: #fff; /* White box for content */
     color: #333; /* Dark text color inside the box */

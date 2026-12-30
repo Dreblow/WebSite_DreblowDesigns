@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derek Dreblow | Senior Software Engineer</title>
+    <link rel="stylesheet" href="../../resources/css/styles.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="local_css/about.css?v=__DDS_CACHE_BUST__">
+    <meta name="description" content="Meet Derek Dreblow, a senior software engineer in Carlsbad, California working on semiconductor equipment, embedded systems and macOS apps.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=__DDS_CACHE_BUST__">
+    <link rel="canonical" href="https://www.dreblowdesigns.com/pages/about.html">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Derek Dreblow | Senior Software Engineer">
+    <meta property="og:description" content="Explore Derek Dreblow's professional portfolio showcasing engineering and software development projects.">
+    <meta property="og:image" content="https://dreblowdesigns.com/resources/images/profile_DerekDreblow.jpeg">
+    <meta property="og:url" content="https://www.dreblowdesigns.com/pages/about.html">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Derek Dreblow | Senior Software Engineer">
+    <meta name="twitter:description" content="Explore Derek Dreblow's professional portfolio showcasing engineering and software development projects.">
+    <meta name="twitter:image" content="https://dreblowdesigns.com/resources/images/profile_DerekDreblow.jpeg">
+
+    <!-- Default favicon -->
+    <link rel="icon" type="image/svg+xml" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon.svg" />
+    <link rel="shortcut icon" href="https://www.dreblowdesigns.com/favicon.ico" />
+
+    <!-- PNG favicon for high-resolution displays -->
+    <link rel="icon" type="image/png" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png" sizes="96x96" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.dreblowdesigns.com/resources/images/favicon_io/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Dreblow Designs">
+    
+    <!-- Site Manifest-->
+    <link rel="manifest" href="https://www.dreblowdesigns.com/resources/images/favicon_io/site.webmanifest" />
+     
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RT1T06DM1"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9RT1T06DM1');
+    </script>
+</head>
+<body class="about-page">
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/" aria-label="Home">Home</a></li>
+                <li><a href="/pages/about/about.html" aria-current="page">About</a></li>
+                <!--<li><a href="/pages/portfolio.html">Portfolio</a></li>-->
+                <li><a href="/pages/contact/contact.html" aria-label="Contact">Contact</a></li>
+                <li><a href="/pages/blog/local_html/blog.html" aria-label="Blog">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="about">
+        <section class="letter" aria-labelledby="name">
+            <div class="identity">
+                <p class="label">About me</p>
+                <h1 id="name">Derek Dreblow</h1>
+                <p class="role">Senior Software Engineer <span>Carlsbad, CA</span></p>
+            </div>
+            <img class="portrait" src="../../resources/images/profile_DerekDreblow.jpeg" width="923" height="930" alt="Derek Dreblow">
+            <div class="note">
+                <p>When a plasma machine shows the wrong power reading, I want to know where the number first went wrong. Did the controller measure it incorrectly? Did the message arrive late? Or did the screen hold on to an old value?</p>
+                <p>I’m a mechanical engineer by training. I’ve calibrated pressure sensors with a column of water, run a rocket engine test from a computer, and written firmware for data center cooling systems. Today at Nordson, I follow signals all the way from the equipment to the software an operator uses.</p>
+                <p>My favorite part comes after I’ve found the bug. Can I make it happen again on my laptop? That question led me to build a simulator so we could test our control software without waiting for a machine.</p>
+                <p>At home, I build Mac apps in Swift and run the server behind Dreblow Designs. My <a href="/pages/blog/local_html/blog.html">engineering blog</a> is the notebook I wish I’d had the last time I needed that one Git command.</p>
+                <div class="actions">
+                    <a href="#resume">View résumé <span aria-hidden="true">↓</span></a>
+                    <a href="/pages/contact/contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume" aria-labelledby="resume-title">
+            <div class="resume-heading">
+                <h2 id="resume-title">Résumé</h2>
+                <button type="button" onclick="window.print()">Print résumé</button>
+            </div>
+            <section class="row">
+                <h3>Experience</h3>
+                <div>
+                    <article>
+                        <p class="date">Jan 2022 – Present</p>
+                        <h4>Senior Software Engineer</h4>
+                        <p class="org">Nordson · MARCH Plasma &amp; ASYMTEK Robotics<br>Promoted from Software Developer in 2026.</p>
+                        <ul>
+                            <li>Develop C# and VB.NET desktop applications for semiconductor equipment. Integrate wafer-handling robots, RF generators, gas flow controllers and factory hosts using WPF, WinForms and SECS/GEM.</li>
+                            <li>Write embedded C firmware for real-time controllers that collect RF measurements, regulate gas flow, enforce vacuum interlocks and recover from faults.</li>
+                            <li>Handle production escalations with customers and field engineers. Trace intermittent readings across firmware, TCP traffic, the tag database and UI threads to isolate timing and synchronization faults.</li>
+                            <li>Built a simulator for MarchHMI that models the controller, robot interface and factory messages. Engineers can run integration tests without reserving a plasma tool.</li>
+                            <li>Verified alarm lookups for every robot alarm code by loading the API definitions into an isolated test database and testing the service against it.</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <p class="date">Jan 2018 – Jan 2022</p>
+                        <h4>Reliability &amp; Test Engineer</h4>
+                        <p class="org">Nordson · ASYMTEK Dispense Products</p>
+                        <ul>
+                            <li>Led reliability planning for new products, from failure analysis and sensor selection through fixture design and automated life testing in LabVIEW and Python.</li>
+                            <li>Built an automated dummy load for a 150 V piezo driver. Stress testing exposed <strong>two failure modes before release</strong>. Reusing the software in production saved three months.</li>
+                            <li>Developed a pump verification bench that combined encoder counts with mechanical measurements. Reuse by product development and manufacturing teams <strong>saved six months</strong> on the schedule.</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <p class="date">Jan 2014 – Dec 2017</p>
+                        <h4>Software &amp; Electrical Engineer</h4>
+                        <p class="org">Flometrics &amp; Chilldyne</p>
+                        <ul>
+                            <li>Developed C and FreeRTOS controls for <a href="https://youtu.be/w1Ouz7cHhrk">data center liquid cooling systems</a> up to 300 kW. Built the web interface, Linux kiosk and circuit board test software.</li>
+                            <li>Designed the instrumentation and control software for a rocket propellant pump and operated the countdown during a <a href="https://youtu.be/KkZGn17dUxE?t=320">100-pound-thrust static fire test</a>.</li>
+                            <li>Designed a hot-wire anemometer to measure hydrogen flow in a vacuum chamber for semiconductor lithography equipment.</li>
+                            <li>Managed a pressure pulse tester from customer requirements through hardware customization, software development, manufacturing and field support.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+            <section class="row">
+                <h3>Personal projects</h3>
+                <div>
+                    <article>
+                        <h4>Melody-Gram</h4>
+                        <p>I’m building a native macOS diagram editor in SwiftUI. I’m working on the tools for placing shapes, connecting them and arranging layers.</p>
+                    </article>
+                    <article>
+                        <h4>Meditation app</h4>
+                        <p>I built a video pipeline for iOS and macOS that decodes frames with VideoToolbox and renders them as Metal textures. A rolling buffer keeps the first frames ready for playback.</p>
+                    </article>
+                    <article>
+                        <h4>Dreblow Designs</h4>
+                        <p>I wrote the Markdown publishing tools behind this blog and automate deployments to my Linux server with Docker, K3s and Ansible. I also built <a href="https://www.mathsheetgen.com/">Math Sheet Generator</a> so I could print practice problems for my daughter.</p>
+                    </article>
+                </div>
+            </section>
+            <section class="row">
+                <h3>Technical skills</h3>
+                <dl>
+                    <dt>Applications</dt><dd>Swift, SwiftUI, Metal, C#, VB.NET, .NET Framework, WPF, WinForms, JavaScript, HTML, CSS</dd>
+                    <dt>Embedded systems</dt><dd>C, FreeRTOS, PLCs, ADC/DAC, I²C, SPI, UART, CAN, Modbus, TCP/IP, UDP, SECS/GEM</dd>
+                    <dt>Testing and diagnostics</dt><dd>Python, LabVIEW, NI cDAQ, Wireshark, machine vision, HALT, design of experiments, Gage R&amp;R</dd>
+                    <dt>Development and operations</dt><dd>Xcode, Visual Studio, Git, Linux, Docker, Kubernetes, Ansible, Nginx</dd>
+                </dl>
+            </section>
+            <section class="row">
+                <h3>Recognition</h3>
+                <div>
+                    <article>
+                        <h4>Engineering recognition · 2026</h4>
+                        <p>Nordson engineering leaders recognized my support for MARCH customers and my work with a colleague to reproduce and fix a production issue in the lab.</p>
+                    </article>
+                    <article>
+                        <h4>Corporate Astonish Award · 2022</h4>
+                        <p>Recognized for taking over MARCH software support during a team transition, resolving field issues and keeping customers informed.</p>
+                    </article>
+                    <article>
+                        <h4>ASYMTEK Innovation Award · 2021–2022</h4>
+                        <p>Built a machine vision tool that measured positioning error against a calibrated grid, generated Excel reports and supplied pass/fail criteria for production.</p>
+                    </article>
+                </div>
+            </section>
+            <section class="row">
+                <h3>Education &amp; credentials</h3>
+                <dl>
+                    <dt>AA in Computer Science · 2025</dt><dd>MiraCosta College</dd>
+                    <dt>BS in Mechanical Engineering · 2013</dt><dd>California State University, Northridge<br>First place in the senior design autonomous vehicle challenge as part of the machine vision team.</dd>
+                    <dt>Certifications earned</dt><dd>Certified LabVIEW Developer (2021)<br>Fundamentals of Engineering / EIT (2013)</dd>
+                </dl>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/derek-dreblow-4756134b/" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://github.com/Dreblow" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://leetcode.com/u/dreblow/" target="_blank" rel="noopener noreferrer">
+                <img src="../../resources/images/brands/LeetCode/leetcode.png" alt="LeetCode Logo" style="width: 15px; height: 15px;"> LeetCode
+            </a>
+            <a href="https://www.threads.net/@derek_dre" target="_blank" rel="noopener noreferrer">
+                <img src="../../resources/images/brands/threads/threads.png" alt="Threads Logo" style="width: 15px; height: 15px;"> Threads
+            </a>
+        </div>
+        <p class="copy-right">&copy; 2024 - <span id="copyright-year"></span> Derek Dreblow, Dreblow Designs. All Rights Reserved.</p>
+        <script>
+            document.getElementById("copyright-year").textContent = new Date().getFullYear();
+        </script>
+    </footer>
+</body>
+</html>
