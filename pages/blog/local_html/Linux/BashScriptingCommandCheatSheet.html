@@ -1,0 +1,586 @@
+<!-- DDS:HEAD:START -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A quick reference for Bash scripting, shell commands, text processing, and regular expressions.">
+    <meta name="author" content="Derek Dreblow">
+    <meta name="keywords" content="Bash, Shell, Linux, Unix, CLI, Terminal, LeetCode, Regex">
+
+    <title>Dreblow Design - Bash Scripting & Command Cheat Sheet blog</title>
+
+    <link rel="canonical" href="https://www.dreblowdesigns.com/pages/blog/local_html/Linux/BashScriptingCommandCheatSheet.html">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Bash Scripting & Command Cheat Sheet">
+    <meta property="og:description" content="A quick reference for Bash scripting, shell commands, text processing, and regular expressions.">
+    <meta property="og:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+    <meta property="og:url" content="https://www.dreblowdesigns.com/pages/blog/local_html/Linux/BashScriptingCommandCheatSheet.html">
+    <meta property="og:type" content="website">
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Bash Scripting & Command Cheat Sheet",
+      "description": "A quick reference for Bash scripting, shell commands, text processing, and regular expressions.",
+      "author": {
+        "@type": "Person",
+        "name": "Derek Dreblow"
+      },
+      "keywords": [
+        "Bash",
+        "Shell",
+        "Linux",
+        "Unix",
+        "Cheat Sheet"
+      ],
+      "articleSection": [
+        "Linux",
+        "macOS"
+      ],
+      "datePublished": "2026-12-29",
+      "image": "https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png",
+      "url": "https://www.dreblowdesigns.com/pages/blog/local_html/Linux/BashScriptingCommandCheatSheet.html",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Dreblow Designs",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png"
+        }
+      }
+    }
+    </script>
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bash Scripting & Command Cheat Sheet">
+    <meta name="twitter:description" content="A quick reference for Bash scripting, shell commands, text processing, and regular expressions.">
+    <meta name="twitter:image" content="https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon.svg">
+    <link rel="shortcut icon" href="https://www.dreblowdesigns.com/favicon.ico">
+    <link rel="icon" type="image/png" href="https://www.dreblowdesigns.com/resources/images/favicon_io/favicon-96x96.png" sizes="96x96">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.dreblowdesigns.com/resources/images/favicon_io/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Dreblow Designs">
+    <link rel="manifest" href="https://www.dreblowdesigns.com/resources/images/favicon_io/site.webmanifest">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RT1T06DM1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", "G-9RT1T06DM1");
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/resources/css/styles.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/github-dark.min.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/dds-code-theme.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="/pages/blog/local_css/git-wiki-style-blog.css?v=__DDS_CACHE_BUST__">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="/" aria-label="Home">Home</a></li>
+            <li><a href="/pages/about.html" aria-label="About">About</a></li>
+            <li><a href="/pages/contact/contact.html" aria-label="Contact">Contact</a></li>
+            <li><a href="/pages/blog/local_html/blog.html" aria-label="Blog">Blog</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- DDS:HEAD:END -->
+
+<!-- DDS:RENDER:git-wiki-style-blog:START -->
+<main class="markdown-body git-wiki-section">
+    <article>
+        <p><em class="blogVersion">Version: Dec 29, 2026</em></p>
+<h1 id="bash-scripting-command-cheat-sheet" tabindex="-1">Bash Scripting &amp; Command Cheat Sheet</h1>
+<p>A growing collection of Bash fundamentals, shell commands,
+and practical examples. This reference is intended to provide
+quick definitions and introductory examples without unnecessary
+complexity.</p>
+<hr />
+<h2 id="bash-fundamentals" tabindex="-1">Bash Fundamentals</h2>
+<p>Bash (Bourne Again Shell) is a command-line shell and scripting
+language used to execute commands, automate tasks, and process data.</p>
+<h3 id="variables" tabindex="-1">Variables</h3>
+<p>Variables store values for later use.</p>
+<pre><code class="hljs bash">name=<span class="hljs-string">&quot;Derek&quot;</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$name</span>&quot;</span>
+</code></pre>
+<h3 id="command-substitution" tabindex="-1">Command Substitution</h3>
+<p>Executes a command and captures its output.</p>
+<pre><code class="hljs bash">currentDirectory=$(<span class="hljs-built_in">pwd</span>)
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$currentDirectory</span>&quot;</span>
+</code></pre>
+<h3 id="pipes" tabindex="-1">Pipes</h3>
+<p>A pipe (<code>|</code>) redirects the standard output of one command
+into the standard input of another.</p>
+<pre><code class="hljs bash"><span class="hljs-built_in">cat</span> file.txt | <span class="hljs-built_in">sort</span>
+</code></pre>
+<h3 id="redirection" tabindex="-1">Redirection</h3>
+<p>Redirection controls where command input and output are directed.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>Write output to a file, overwriting its contents</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Append output to a file</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Read input from a file</td>
+</tr>
+<tr>
+<td><code>2&gt;</code></td>
+<td>Redirect standard error</td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1</code></td>
+<td>Redirect standard error to standard output</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="hljs bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Hello World&quot;</span> &gt; file.txt
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;New line&quot;</span> &gt;&gt; file.txt
+</code></pre>
+<h3 id="command-operators" tabindex="-1">Command Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>;</code></td>
+<td>Execute commands sequentially</td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>Execute the next command if the previous succeeds</td>
+</tr>
+<tr>
+<td><code>\|\|</code></td>
+<td>Execute the next command if the previous fails</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="hljs bash"><span class="hljs-built_in">mkdir</span> example &amp;&amp; <span class="hljs-built_in">cd</span> example
+</code></pre>
+<hr />
+<h2 id="control-flow" tabindex="-1">Control Flow</h2>
+<h3 id="conditional-statements" tabindex="-1">Conditional Statements</h3>
+<p>Executes commands when a condition is satisfied.</p>
+<pre><code class="hljs bash"><span class="hljs-keyword">if</span> [[ -f <span class="hljs-string">&quot;file.txt&quot;</span> ]]; <span class="hljs-keyword">then</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;File exists&quot;</span>
+<span class="hljs-keyword">else</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;File does not exist&quot;</span>
+<span class="hljs-keyword">fi</span>
+</code></pre>
+<h3 id="for-loops" tabindex="-1">For Loops</h3>
+<p>Iterates over a collection of values.</p>
+<pre><code class="hljs bash"><span class="hljs-keyword">for</span> number <span class="hljs-keyword">in</span> 1 2 3; <span class="hljs-keyword">do</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$number</span>&quot;</span>
+<span class="hljs-keyword">done</span>
+</code></pre>
+<h3 id="while-loops" tabindex="-1">While Loops</h3>
+<p>Repeats commands while a condition is true.</p>
+<pre><code class="hljs bash">count=1
+
+<span class="hljs-keyword">while</span> [[ <span class="hljs-variable">$count</span> -le 5 ]]; <span class="hljs-keyword">do</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;<span class="hljs-variable">$count</span>&quot;</span>
+    ((count++))
+<span class="hljs-keyword">done</span>
+</code></pre>
+<hr />
+<h2 id="text-processing" tabindex="-1">Text Processing</h2>
+<h3 id="grep" tabindex="-1">grep</h3>
+<p>Searches input for lines matching a specified pattern.</p>
+<pre><code class="hljs bash">grep <span class="hljs-string">&quot;error&quot;</span> file.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code></td>
+<td>Ignore case</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Invert matching</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>Display line numbers</td>
+</tr>
+<tr>
+<td><code>-c</code></td>
+<td>Count matching lines</td>
+</tr>
+<tr>
+<td><code>-E</code></td>
+<td>Use extended regular expressions</td>
+</tr>
+<tr>
+<td><code>-x</code></td>
+<td>Match the entire line</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sed" tabindex="-1">sed</h3>
+<p>A stream editor used to filter and transform text.</p>
+<pre><code class="hljs bash"><span class="hljs-comment"># Print the fifth line</span>
+sed -n <span class="hljs-string">&#x27;5p&#x27;</span> file.txt
+
+<span class="hljs-comment"># Replace every occurrence on each line</span>
+sed <span class="hljs-string">&#x27;s/apple/orange/g&#x27;</span> file.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-n</code></td>
+<td>Suppress automatic output</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>Specify an editing expression</td>
+</tr>
+<tr>
+<td><code>-E</code></td>
+<td>Use extended regular expressions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="awk" tabindex="-1">awk</h3>
+<p>A text processing language commonly used to extract and
+manipulate structured data.</p>
+<pre><code class="hljs bash"><span class="hljs-comment"># Print the first column</span>
+awk <span class="hljs-string">&#x27;{print $1}&#x27;</span> file.txt
+
+<span class="hljs-comment"># Print the number of each line</span>
+awk <span class="hljs-string">&#x27;{print NR}&#x27;</span> file.txt
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$0</code></td>
+<td>Entire line</td>
+</tr>
+<tr>
+<td><code>$1</code></td>
+<td>First field</td>
+</tr>
+<tr>
+<td><code>$2</code></td>
+<td>Second field</td>
+</tr>
+<tr>
+<td><code>NR</code></td>
+<td>Current record number</td>
+</tr>
+<tr>
+<td><code>NF</code></td>
+<td>Number of fields in the current record</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sort" tabindex="-1">sort</h3>
+<p>Sorts lines of text.</p>
+<pre><code class="hljs bash"><span class="hljs-built_in">sort</span> file.txt
+</code></pre>
+<h3 id="uniq" tabindex="-1">uniq</h3>
+<p>Filters adjacent duplicate lines.</p>
+<pre><code class="hljs bash"><span class="hljs-built_in">sort</span> file.txt | <span class="hljs-built_in">uniq</span>
+</code></pre>
+<h3 id="wc" tabindex="-1">wc</h3>
+<p>Counts lines, words, or bytes.</p>
+<pre><code class="hljs bash"><span class="hljs-built_in">wc</span> -l file.txt
+</code></pre>
+<h3 id="cut" tabindex="-1">cut</h3>
+<p>Extracts selected portions of each line.</p>
+<pre><code class="hljs bash"><span class="hljs-built_in">cut</span> -d <span class="hljs-string">&#x27;,&#x27;</span> -f 1 file.csv
+</code></pre>
+<hr />
+<h2 id="regular-expressions" tabindex="-1">Regular Expressions</h2>
+<p>Regular expressions define patterns used to search,
+validate, and manipulate text.</p>
+<p>The following examples use extended regular expressions (ERE).</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code></td>
+<td>Beginning of a line</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>End of a line</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Any single character</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Zero or more occurrences</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>One or more occurrences</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Zero or one occurrence</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>Any character within the set</td>
+</tr>
+<tr>
+<td><code>[0-9]</code></td>
+<td>Any digit from 0 through 9</td>
+</tr>
+<tr>
+<td><code>[^abc]</code></td>
+<td>Any character outside the set</td>
+</tr>
+<tr>
+<td><code>{n}</code></td>
+<td>Exactly n occurrences</td>
+</tr>
+<tr>
+<td><code>{n,m}</code></td>
+<td>Between n and m occurrences</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>Capture group</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>Alternation (OR)</td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td>Escape character</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="hljs bash"><span class="hljs-comment"># Find lines containing exactly five digits</span>
+grep -E <span class="hljs-string">&#x27;^[0-9]{5}$&#x27;</span> file.txt
+</code></pre>
+<hr />
+<hr />
+<h2 id="leetcode-solutions" tabindex="-1">LeetCode Solutions</h2>
+<p>A collection of practical Bash examples encountered while
+solving LeetCode problems.</p>
+<hr />
+<h3 id="193-valid-phone-numbers" tabindex="-1">193. Valid Phone Numbers</h3>
+<p><a href="https://leetcode.com/problems/valid-phone-numbers/" target="_blank" rel="noopener noreferrer">LeetCode – Valid Phone Numbers</a></p>
+<p><strong>Intuition</strong></p>
+<p>Use a regular expression to identify phone numbers that match either of the two accepted formats:</p>
+<ul>
+<li><code>(xxx) xxx-xxxx</code></li>
+<li><code>xxx-xxx-xxxx</code></li>
+</ul>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Use <code>grep</code> to search each line of <code>file.txt</code>.</li>
+<li>Use <code>-E</code> to enable extended regular expressions.</li>
+<li>Use <code>-x</code> to require the entire line to match the pattern.</li>
+<li>Use alternation (<code>|</code>) to support both accepted area code formats.</li>
+<li>Match the remaining seven digits with the required hyphen separator.</li>
+</ol>
+<pre><code class="hljs bash"><span class="hljs-comment"># Read from the file file.txt and output all valid phone numbers to stdout.</span>
+grep -xE <span class="hljs-string">&#x27;(\([0-9]{3}\) |[0-9]{3}-)[0-9]{3}-[0-9]{4}&#x27;</span> file.txt
+</code></pre>
+<p><strong>Regular Expression Breakdown</strong></p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\(</code></td>
+<td>Literal opening parenthesis</td>
+</tr>
+<tr>
+<td><code>\)</code></td>
+<td>Literal closing parenthesis</td>
+</tr>
+<tr>
+<td><code>[0-9]</code></td>
+<td>Any digit from 0 through 9</td>
+</tr>
+<tr>
+<td><code>{3}</code></td>
+<td>Exactly three occurrences</td>
+</tr>
+<tr>
+<td><code>{4}</code></td>
+<td>Exactly four occurrences</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Literal hyphen</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>Alternation (OR)</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>Groups expressions together</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n) — where n is the total number of characters in the input file.</li>
+<li>Space: O(1) — the pattern requires constant auxiliary space, excluding input/output buffering.</li>
+</ul>
+<p><strong>Takeaway</strong></p>
+<p>Combining extended regular expressions with <code>grep</code> allows us to validate and filter structured text directly from the command line without implementing manual parsing logic.</p>
+<hr />
+<h3 id="195-tenth-line" tabindex="-1">195. Tenth Line</h3>
+<p><a href="https://leetcode.com/problems/tenth-line/" target="_blank" rel="noopener noreferrer">LeetCode – Tenth Line</a></p>
+<p><strong>Intuition</strong></p>
+<p>Use the stream editor (<code>sed</code>) to extract a specific line from a text file without manually counting lines.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Use <code>sed</code> to process the input file line by line.</li>
+<li>Use <code>-n</code> to suppress automatic output.</li>
+<li>The <code>q</code> command tells <code>sed</code> to quit immediately after processing the tenth line rather than continuing through the remainder of the file.</li>
+<li>Use <code>10p</code> to print only the tenth line.</li>
+</ol>
+<pre><code class="hljs bash"><span class="hljs-comment"># Read from the file file.txt and output the tenth line to stdout.</span>
+sed -n <span class="hljs-string">&#x27;10p;10q&#x27;</span> file.txt
+</code></pre>
+<p><strong>Command Breakdown</strong></p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sed</code></td>
+<td>Stream editor for filtering and transforming text</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>Suppress automatic output</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>Address of the tenth line</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>Print the selected line</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n) — where n is the total size of the input file.</li>
+<li>Space: O(m) — where m is the maximum line length.</li>
+</ul>
+<p><strong>Takeaway</strong></p>
+<p>The <code>sed</code> utility provides a straightforward way to extract specific lines from a file without implementing manual iteration or pattern matching.</p>
+    </article>
+</main>
+<!-- DDS:RENDER:git-wiki-style-blog:END -->
+
+<!-- DDS:FOOTER:START -->
+<footer>
+    <div class="social-links">
+        <a href="https://www.linkedin.com/in/derek-dreblow-4756134b/"
+            target="_blank">
+            <i class="fab fa-linkedin"></i>
+            LinkedIn
+        </a>
+        <a href="https://github.com/Dreblow" 
+            target="_blank">
+            <i class="fab fa-github"></i>
+            GitHub
+        </a>
+        <a href="https://leetcode.com/u/dreblow/"
+           target="_blank">
+            <img
+                src="/resources/images/brands/LeetCode/leetcode.png"
+                alt="LeetCode Logo"
+                style="width: 15px; height: 15px;">
+            LeetCode
+        </a>
+        <a href="https://www.threads.net/@derek_dre"
+           target="_blank">
+            <img
+                src="/resources/images/brands/threads/threads.png"
+                alt="Threads Logo"
+                style="width: 15px; height: 15px;">
+            Threads
+        </a>
+    </div>
+
+    <p class="copy-right"> &copy; 2024 - <span id="copyright-year"></span> Derek Dreblow, Dreblow Designs. All Rights Reserved.</p>
+
+    <script>
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
+    </script>
+</footer>
+</body>
+</html>
+<!-- DDS:FOOTER:END -->
