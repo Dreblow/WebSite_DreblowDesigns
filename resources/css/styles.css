@@ -33,6 +33,15 @@
 }
 
 @media (min-width: 768px) {
+    #home,
+    #whatIdo {
+        font-size: 1rem;
+    }
+
+    #home h1 {
+        font-size: clamp(1.95rem, 7.4vw, 3.5rem);
+    }
+
     .intro {
         max-width: 900px; /* Maximum width for the intro */
     }
@@ -114,6 +123,42 @@ main {
 
 .intro div p {
     text-align: justify; /* Justifies the text within the container */
+}
+
+/* =========================================================
+   Home Page Typography
+   ========================================================= */
+
+#home,
+#whatIdo {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd2d7;
+}
+
+#home h1 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.13;
+    letter-spacing: -.06em;
+    color: #fafafa;
+    margin: .45rem 0;
+}
+
+#whatIdo h2 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 1.13;
+    letter-spacing: -.035em;
+    color: #fafafa;
+    margin: .45rem 0;
+}
+
+#home a {
+    color: #74dfc5;
+    text-underline-offset: .22em;
+}
+
+#home a:hover {
+    color: white;
 }
 
 /* Footer Styles */
