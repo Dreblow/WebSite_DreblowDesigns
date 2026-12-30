@@ -1,4 +1,7 @@
-/* Loaded after styles.css on the About page only. */
+/* =========================================================
+   About Page
+   ========================================================= */
+
 .about-page {
     --accent: #74dfc5;
     --rule: #30383c;
@@ -7,18 +10,12 @@
     color: #f5f7f8;
     height: auto;
 }
-.about-page header nav ul {
-    display: flex;
-    justify-content: center;
-    gap: clamp(1rem, 4vw, 3rem);
-    background: transparent;
-    border-bottom: 1px solid var(--rule);
-    padding: 1.4rem 0;
+
+#about :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
 }
-.about-page header nav ul li { margin: 0; }
-.about-page header nav a { font-size: 1rem; }
-.about-page a:is(:hover, [aria-current]) { color: var(--accent); }
-.about-page :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+
 #about {
     box-sizing: border-box;
     width: min(100%, 1160px);
@@ -28,11 +25,39 @@
     line-height: 1.6;
     color: #cbd2d7;
 }
-#about :is(h1,h2,h3,h4,p,dl,dd,ul) { margin: 0; }
-#about :is(h1,h2,h3,h4,dt,strong) { color: #fafafa; }
-#about :is(h1,h2,h3,h4) { line-height: 1.13; letter-spacing: -.035em; }
-#about a { color: var(--accent); text-underline-offset: .22em; }
-#about a:hover { color: white; }
+
+
+/* =========================================================
+   Typography
+   ========================================================= */
+
+#about :is(h1, h2, h3, h4, p, dl, dd, ul) {
+    margin: 0;
+}
+
+#about :is(h1, h2, h3, h4, dt, strong) {
+    color: #fafafa;
+}
+
+#about :is(h1, h2, h3, h4) {
+    line-height: 1.13;
+    letter-spacing: -.035em;
+}
+
+#about a {
+    color: var(--accent);
+    text-underline-offset: .22em;
+}
+
+#about a:hover {
+    color: white;
+}
+
+
+/* =========================================================
+   Cover Letter
+   ========================================================= */
+
 .letter {
     display: grid;
     grid-template-columns: 1fr 31%;
@@ -40,6 +65,7 @@
     align-items: start;
     padding: clamp(2.5rem, 6vw, 5rem) 0;
 }
+
 .portrait {
     grid-area: 1 / 2 / 3 / 3;
     width: 100%;
@@ -47,31 +73,105 @@
     border-radius: 50%;
     margin-top: 1rem;
 }
-.label, .date {
+
+.label,
+.date {
     font: 600 .8rem/1.5 ui-monospace, monospace;
     letter-spacing: .09em;
     text-transform: uppercase;
     color: var(--accent);
 }
-#about h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); letter-spacing: -.06em; margin: .45rem 0; }
-.role { font-size: 1.22rem; color: var(--accent); }
-.role span { display: inline-block; color: var(--muted); font-size: 1rem; margin-left: .8rem; }
-#about .note p + p { margin-top: 1rem; }
-.actions, .resume-heading { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.actions { margin-top: 2rem; }
-#about .actions a, .resume-heading button {
+
+#about h1 {
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    letter-spacing: -.06em;
+    margin: .45rem 0;
+}
+
+.role {
+    font-size: 1.22rem;
+    color: var(--accent);
+}
+
+.role span {
+    display: inline-block;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-left: .8rem;
+}
+
+#about .note p + p {
+    margin-top: 1rem;
+}
+
+
+/* =========================================================
+   Action Buttons
+   ========================================================= */
+
+.actions,
+.resume-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.actions {
+    margin-top: 2rem;
+}
+
+#about .actions a,
+.resume-heading button {
     font: 600 .98rem/1.4 Arial, sans-serif;
     padding: .75rem 1.1rem;
     border-radius: .5rem;
     text-decoration: none;
 }
-#about .actions a:first-child { background: var(--accent); color: #081913; }
-#about .actions a:first-child:hover { background: #a5f3e0; }
-.actions span { margin-left: .35rem; }
-.resume-heading { justify-content: space-between; padding: 2.5rem 0; border-top: 2px solid var(--accent); }
-.resume-heading button { background: transparent; border: 1px solid #607078; }
-.resume-heading button:hover { border-color: var(--accent); color: var(--accent); }
-#about h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+
+#about .actions a:first-child {
+    background: var(--accent);
+    color: #081913;
+}
+
+#about .actions a:first-child:hover {
+    background: #a5f3e0;
+}
+
+.actions span {
+    margin-left: .35rem;
+}
+
+
+/* =========================================================
+   Resume Heading
+   ========================================================= */
+
+.resume-heading {
+    justify-content: space-between;
+    padding: 2.5rem 0;
+    border-top: 2px solid var(--accent);
+}
+
+.resume-heading button {
+    background: transparent;
+    border: 1px solid #607078;
+}
+
+.resume-heading button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#about h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+
+/* =========================================================
+   Resume Content
+   ========================================================= */
+
 .row {
     border-top: 1px solid var(--rule);
     padding: 3rem 0;
@@ -79,42 +179,184 @@
     grid-template-columns: 24% 1fr;
     gap: 6%;
 }
-#about h3 { font-size: 1.38rem; color: var(--accent); }
-#about h4 { font-size: 1.48rem; margin-bottom: .6rem; }
-#about .date { margin-bottom: .55rem; }
-.org, #about dd { color: var(--muted); }
-#about ul { padding-left: 1.25rem; margin-top: 1.25rem; }
-#about li + li { margin-top: .7rem; }
-#about li::marker { color: var(--accent); }
-#about article + article { margin-top: 2.3rem; }
-#about dt { font-weight: bold; }
-#about dd + dt { margin-top: 1.2rem; }
-@media (max-width: 800px) {
-    .letter { grid-template-columns: 1fr 24%; column-gap: 3%; align-items: center; }
-    .portrait { grid-row: 1; margin: 0; }
-    .note { grid-column: 1 / -1; }
-    .role span { display: block; margin: 0; }
-    .row { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem 0; }
-    #about { font-size: 1rem; }
-    #about h1 { font-size: clamp(1.95rem, 7.4vw, 3.5rem); }
-    .role { font-size: 1rem; }
-    #about .actions a { padding: .7rem .6rem; font-size: .9rem; }
-    .actions { gap: .3rem; }
+
+#about h3 {
+    font-size: 1.38rem;
+    color: var(--accent);
 }
+
+#about h4 {
+    font-size: 1.48rem;
+    margin-bottom: .6rem;
+}
+
+#about .date {
+    margin-bottom: .55rem;
+}
+
+.org,
+#about dd {
+    color: var(--muted);
+}
+
+#about ul {
+    padding-left: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+#about li + li {
+    margin-top: .7rem;
+}
+
+#about li::marker {
+    color: var(--accent);
+}
+
+#about article + article {
+    margin-top: 2.3rem;
+}
+
+#about dt {
+    font-weight: bold;
+}
+
+#about dd + dt {
+    margin-top: 1.2rem;
+}
+
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 800px) {
+    .letter {
+        grid-template-columns: 1fr 24%;
+        column-gap: 3%;
+        align-items: center;
+    }
+
+    .portrait {
+        grid-row: 1;
+        margin: 0;
+    }
+
+    .note {
+        grid-column: 1 / -1;
+    }
+
+    .role span {
+        display: block;
+        margin: 0;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 0;
+    }
+
+    #about {
+        font-size: 1rem;
+    }
+
+    #about h1 {
+        font-size: clamp(1.95rem, 7.4vw, 3.5rem);
+    }
+
+    .role {
+        font-size: 1rem;
+    }
+
+    #about .actions a {
+        padding: .7rem .6rem;
+        font-size: .9rem;
+    }
+
+    .actions {
+        gap: .3rem;
+    }
+}
+
+
+/* =========================================================
+   Print
+   ========================================================= */
+
 @media print {
-    @page { margin: .6in; }
-    .about-page { display: block; background: white; --accent: #195749; --rule: #aaa; --muted: #333; }
-    .about-page :is(header, footer, button, .portrait, .note, .label, .resume-heading) { display: none; }
-    #about { padding: 0; font-size: 10pt; line-height: 1.35; color: #222; }
-    #about :is(h1,h4,dt,strong) { color: black; }
-    #about h1 { font-size: 24pt; margin: 0; }
-    #about h3, #about h4 { font-size: 13pt; }
-    .letter, .row { display: block; padding: 9pt 0; }
-    .role { font-size: 11pt; }
-    .role span { display: inline; margin-left: .6em; }
-    .identity::after { content: "www.dreblowdesigns.com/pages/contact/contact.html"; }
-    #about h3 { margin-bottom: 9pt; break-after: avoid; }
-    #about article, #about dl { break-inside: avoid; }
-    #about article + article, #about dd + dt, #about ul { margin-top: 8pt; }
-    #about li + li { margin-top: 3pt; }
+    @page {
+        margin: .6in;
+    }
+
+    .about-page {
+        display: block;
+        background: white;
+        --accent: #195749;
+        --rule: #aaa;
+        --muted: #333;
+    }
+
+    .about-page :is(header, footer, button, .portrait, .note, .label, .resume-heading) {
+        display: none;
+    }
+
+    #about {
+        padding: 0;
+        font-size: 10pt;
+        line-height: 1.35;
+        color: #222;
+    }
+
+    #about :is(h1, h4, dt, strong) {
+        color: black;
+    }
+
+    #about h1 {
+        font-size: 24pt;
+        margin: 0;
+    }
+
+    #about h3,
+    #about h4 {
+        font-size: 13pt;
+    }
+
+    .letter,
+    .row {
+        display: block;
+        padding: 9pt 0;
+    }
+
+    .role {
+        font-size: 11pt;
+    }
+
+    .role span {
+        display: inline;
+        margin-left: .6em;
+    }
+
+    .identity::after {
+        content: "www.dreblowdesigns.com/pages/contact/contact.html";
+    }
+
+    #about h3 {
+        margin-bottom: 9pt;
+        break-after: avoid;
+    }
+
+    #about article,
+    #about dl {
+        break-inside: avoid;
+    }
+
+    #about article + article,
+    #about dd + dt,
+    #about ul {
+        margin-top: 8pt;
+    }
+
+    #about li + li {
+        margin-top: 3pt;
+    }
 }
