@@ -214,3 +214,151 @@ be applied to solve programming problems efficiently.
 ---
 
 ### 175. Combine Two Tables
+
+[LeetCode – Combine Two Tables](https://leetcode.com/problems/combine-two-tables/)
+
+**Intuition**
+
+Combine information from two tables using their shared `personId`. Since every person must appear in the result regardless of whether they have an address, use a `LEFT JOIN`.
+
+**Approach**
+
+1. Select the required columns: `firstName`, `lastName`, `city`, and `state`.
+2. Use `Person` as the primary table.
+3. Use `LEFT JOIN` to combine the `Person` and `Address` tables.
+4. Use `ON` to establish the relationship between the tables through `personId`.
+5. If a matching address does not exist, the address columns will contain `NULL`.
+
+```sql
+SELECT firstName, lastName, city, state
+FROM Person
+LEFT JOIN Address
+ON Person.personId = Address.personId;
+```
+
+**Complexity**
+
+- Time: O(n × m) — worst-case comparison using a naive nested-loop join, where n and m represent the number of records in each table.
+- Space: Depends on the join algorithm selected by the database engine.
+
+Actual performance depends on indexing and query optimization.
+
+**Takeaway**
+
+A `LEFT JOIN` preserves every record from the left table, even when no matching record exists in the right table. Unmatched columns from the right table are returned as `NULL`.
+
+---
+
+### 181. Employees Earning More Than Their Managers
+
+[LeetCode – Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/)
+
+**Intuition**
+
+Since employees and managers are stored in the same table, use a self join to establish a relationship between each employee and their manager. Once this relationship is established, compare their salaries.
+
+**Approach**
+
+1. Assign the alias `e` to the Employee table to represent employees.
+2. Join the Employee table against itself using the alias `m` to represent managers.
+3. Use `ON` to match each employee's `managerId` with their manager's `id`.
+4. Use `WHERE` to filter employees whose salary exceeds their manager's salary.
+5. Return the employee's name using `AS Employee` to satisfy the required output column name.
+
+```sql
+SELECT e.name AS Employee
+FROM Employee AS e
+JOIN Employee AS m
+ON e.managerId = m.id
+WHERE e.salary > m.salary;
+```
+
+**Complexity**
+
+- Time: O(n²) — worst-case complexity using a naive nested-loop join, where n represents the number of employees.
+- Space: Depends on the join algorithm selected by the database engine.
+
+Actual performance depends on indexing and query optimization. An index on `id` can significantly improve manager lookups.
+
+**Takeaway**
+
+A self join allows records within the same table to be compared against one another. Table aliases distinguish the roles of each record, making self joins particularly useful for hierarchical relationships such as employees and managers.
+
+---
+
+### 182. Duplicate Emails
+
+[LeetCode – Duplicate Emails](https://leetcode.com/problems/duplicate-emails/)
+
+**Intuition**
+
+Use a self join to compare records within the same table and identify records that share the same email address but have different IDs.
+
+Since multiple records can share the same email address, use `DISTINCT` to ensure each duplicate email is returned only once.
+
+**Approach**
+
+1. Assign the alias `A` to the Person table.
+2. Join the Person table against itself using the alias `B`.
+3. Use `ON` to match records containing identical email addresses.
+4. Use `WHERE` to exclude records that match themselves by requiring different IDs.
+5. Use `SELECT DISTINCT` to return each duplicate email address only once.
+
+```sql
+SELECT DISTINCT A.email
+FROM Person AS A
+JOIN Person AS B
+ON A.email = B.email
+WHERE A.id != B.id;
+```
+
+**Complexity**
+
+- Time: O(n²) — worst-case complexity for the self join, where n represents the number of records, excluding any additional sorting required for duplicate elimination.
+- Space: Depends on the join algorithm and duplicate elimination strategy selected by the database engine.
+
+Actual performance depends on indexing and query optimization.
+
+**Takeaway**
+
+A self join allows records within the same table to be compared against one another. Combining a self join with `WHERE` excludes self-matching records, while `DISTINCT` eliminates duplicate values from the final result.
+
+---
+
+### 183. Customers Who Never Order
+
+[LeetCode – Customers Who Never Order](https://leetcode.com/problems/customers-who-never-order/)
+
+**Intuition**
+
+Use a `LEFT JOIN` to associate customers with their orders while preserving customers who have never placed an order. Customers without a matching order will have `NULL` values in the columns belonging to the Orders table.
+
+**Approach**
+
+1. Assign the alias `c` to the Customers table.
+2. Assign the alias `o` to the Orders table.
+3. Use `LEFT JOIN` to preserve every customer regardless of their order history.
+4. Use `ON` to match each customer's `id` with the order's `customerId`.
+5. Use `WHERE o.id IS NULL` to identify customers without a matching order.
+6. Return the customer's name using `AS Customers`.
+
+```sql
+SELECT c.name AS Customers
+FROM Customers AS c
+LEFT JOIN Orders AS o
+ON c.id = o.customerId
+WHERE o.id IS NULL;
+```
+
+**Complexity**
+
+- Time: O(n × m) — worst-case complexity using a naive nested-loop join, where n represents the number of customers and m represents the number of orders.
+- Space: Depends on the join algorithm selected by the database engine.
+
+Actual performance depends on indexing and query optimization. An index on `customerId` can improve order lookups.
+
+**Takeaway**
+
+Combining a `LEFT JOIN` with `IS NULL` allows us to identify records that do not have a corresponding match in another table. This technique is known as an anti-join and is particularly useful for identifying missing relationships.
+
+---

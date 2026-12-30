@@ -39,7 +39,7 @@
       "articleSection": [
         "SQL"
       ],
-      "datePublished": "2026-12-11",
+      "datePublished": "2026-12-28",
       "image": "https://www.dreblowdesigns.com/pages/blog/local_images/BlogFavicon.png",
       "url": "https://www.dreblowdesigns.com/pages/blog/local_html/Software_Languages/SQL/SQL.html",
       "publisher": {
@@ -105,7 +105,7 @@
 <!-- DDS:RENDER:git-wiki-style-blog:START -->
 <main class="markdown-body git-wiki-section">
     <article>
-        <p><em class="blogVersion">Version: Dec 11, 2026</em></p>
+        <p><em class="blogVersion">Version: Dec 28, 2026</em></p>
 <h1 id="sql-developer-toolbox" tabindex="-1">SQL Developer Toolbox</h1>
 <p>I have been hammering away on Leetcode and ran into SQL! I typically writt in VB, C# and Swift, so SQL is brand new. I said why not, I think SQL is worth while. It does come up and having a fundamental understanding of SQL is really worth anyone's while.</p>
     </article>
@@ -364,16 +364,124 @@
 </tbody>
 </table>
 <p><strong>MySQL notes:</strong> <code>JOIN</code> defaults to <code>INNER JOIN</code>. MySQL does not directly support <code>FULL OUTER JOIN</code>. A self join is a technique rather than a separate SQL keyword</p>
-<h3 id="self-join" tabindex="-1">SELF JOIN</h3>
-<p>Join a table against itself to compare its own records.</p>
-<pre><code class="hljs SQL"><span class="hljs-keyword">SELECT</span> A.email
+<hr />
+<hr />
+<h2 id="leetcode-applications" tabindex="-1">LeetCode Applications</h2>
+<p>This section contains practical examples of SQL
+questions encountered throughout my LeetCode
+journey.</p>
+<p>Each example demonstrates how mathematical properties can
+be applied to solve programming problems efficiently.</p>
+<hr />
+<h3 id="175-combine-two-tables" tabindex="-1">175. Combine Two Tables</h3>
+<p><a href="https://leetcode.com/problems/combine-two-tables/" target="_blank" rel="noopener noreferrer">LeetCode – Combine Two Tables</a></p>
+<p><strong>Intuition</strong></p>
+<p>Combine information from two tables using their shared <code>personId</code>. Since every person must appear in the result regardless of whether they have an address, use a <code>LEFT JOIN</code>.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Select the required columns: <code>firstName</code>, <code>lastName</code>, <code>city</code>, and <code>state</code>.</li>
+<li>Use <code>Person</code> as the primary table.</li>
+<li>Use <code>LEFT JOIN</code> to combine the <code>Person</code> and <code>Address</code> tables.</li>
+<li>Use <code>ON</code> to establish the relationship between the tables through <code>personId</code>.</li>
+<li>If a matching address does not exist, the address columns will contain <code>NULL</code>.</li>
+</ol>
+<pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> firstName, lastName, city, state
+<span class="hljs-keyword">FROM</span> Person
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> Address
+<span class="hljs-keyword">ON</span> Person.personId <span class="hljs-operator">=</span> Address.personId;
+</code></pre>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n × m) — worst-case comparison using a naive nested-loop join, where n and m represent the number of records in each table.</li>
+<li>Space: Depends on the join algorithm selected by the database engine.</li>
+</ul>
+<p>Actual performance depends on indexing and query optimization.</p>
+<p><strong>Takeaway</strong></p>
+<p>A <code>LEFT JOIN</code> preserves every record from the left table, even when no matching record exists in the right table. Unmatched columns from the right table are returned as <code>NULL</code>.</p>
+<hr />
+<h3 id="181-employees-earning-more-than-their-managers" tabindex="-1">181. Employees Earning More Than Their Managers</h3>
+<p><a href="https://leetcode.com/problems/employees-earning-more-than-their-managers/" target="_blank" rel="noopener noreferrer">LeetCode – Employees Earning More Than Their Managers</a></p>
+<p><strong>Intuition</strong></p>
+<p>Since employees and managers are stored in the same table, use a self join to establish a relationship between each employee and their manager. Once this relationship is established, compare their salaries.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Assign the alias <code>e</code> to the Employee table to represent employees.</li>
+<li>Join the Employee table against itself using the alias <code>m</code> to represent managers.</li>
+<li>Use <code>ON</code> to match each employee's <code>managerId</code> with their manager's <code>id</code>.</li>
+<li>Use <code>WHERE</code> to filter employees whose salary exceeds their manager's salary.</li>
+<li>Return the employee's name using <code>AS Employee</code> to satisfy the required output column name.</li>
+</ol>
+<pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> e.name <span class="hljs-keyword">AS</span> Employee
+<span class="hljs-keyword">FROM</span> Employee <span class="hljs-keyword">AS</span> e
+<span class="hljs-keyword">JOIN</span> Employee <span class="hljs-keyword">AS</span> m
+<span class="hljs-keyword">ON</span> e.managerId <span class="hljs-operator">=</span> m.id
+<span class="hljs-keyword">WHERE</span> e.salary <span class="hljs-operator">&gt;</span> m.salary;
+</code></pre>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n²) — worst-case complexity using a naive nested-loop join, where n represents the number of employees.</li>
+<li>Space: Depends on the join algorithm selected by the database engine.</li>
+</ul>
+<p>Actual performance depends on indexing and query optimization. An index on <code>id</code> can significantly improve manager lookups.</p>
+<p><strong>Takeaway</strong></p>
+<p>A self join allows records within the same table to be compared against one another. Table aliases distinguish the roles of each record, making self joins particularly useful for hierarchical relationships such as employees and managers.</p>
+<hr />
+<h3 id="182-duplicate-emails" tabindex="-1">182. Duplicate Emails</h3>
+<p><a href="https://leetcode.com/problems/duplicate-emails/" target="_blank" rel="noopener noreferrer">LeetCode – Duplicate Emails</a></p>
+<p><strong>Intuition</strong></p>
+<p>Use a self join to compare records within the same table and identify records that share the same email address but have different IDs.</p>
+<p>Since multiple records can share the same email address, use <code>DISTINCT</code> to ensure each duplicate email is returned only once.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Assign the alias <code>A</code> to the Person table.</li>
+<li>Join the Person table against itself using the alias <code>B</code>.</li>
+<li>Use <code>ON</code> to match records containing identical email addresses.</li>
+<li>Use <code>WHERE</code> to exclude records that match themselves by requiring different IDs.</li>
+<li>Use <code>SELECT DISTINCT</code> to return each duplicate email address only once.</li>
+</ol>
+<pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> A.email
 <span class="hljs-keyword">FROM</span> Person <span class="hljs-keyword">AS</span> A
 <span class="hljs-keyword">JOIN</span> Person <span class="hljs-keyword">AS</span> B
 <span class="hljs-keyword">ON</span> A.email <span class="hljs-operator">=</span> B.email
 <span class="hljs-keyword">WHERE</span> A.id <span class="hljs-operator">!=</span> B.id;
 </code></pre>
-<p>This is exactly the technique used in LeetCode 182.</p>
-<p>I think this is a good spot to end on, lets just call this WIP 😉</p>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n²) — worst-case complexity for the self join, where n represents the number of records, excluding any additional sorting required for duplicate elimination.</li>
+<li>Space: Depends on the join algorithm and duplicate elimination strategy selected by the database engine.</li>
+</ul>
+<p>Actual performance depends on indexing and query optimization.</p>
+<p><strong>Takeaway</strong></p>
+<p>A self join allows records within the same table to be compared against one another. Combining a self join with <code>WHERE</code> excludes self-matching records, while <code>DISTINCT</code> eliminates duplicate values from the final result.</p>
+<hr />
+<h3 id="183-customers-who-never-order" tabindex="-1">183. Customers Who Never Order</h3>
+<p><a href="https://leetcode.com/problems/customers-who-never-order/" target="_blank" rel="noopener noreferrer">LeetCode – Customers Who Never Order</a></p>
+<p><strong>Intuition</strong></p>
+<p>Use a <code>LEFT JOIN</code> to associate customers with their orders while preserving customers who have never placed an order. Customers without a matching order will have <code>NULL</code> values in the columns belonging to the Orders table.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Assign the alias <code>c</code> to the Customers table.</li>
+<li>Assign the alias <code>o</code> to the Orders table.</li>
+<li>Use <code>LEFT JOIN</code> to preserve every customer regardless of their order history.</li>
+<li>Use <code>ON</code> to match each customer's <code>id</code> with the order's <code>customerId</code>.</li>
+<li>Use <code>WHERE o.id IS NULL</code> to identify customers without a matching order.</li>
+<li>Return the customer's name using <code>AS Customers</code>.</li>
+</ol>
+<pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> c.name <span class="hljs-keyword">AS</span> Customers
+<span class="hljs-keyword">FROM</span> Customers <span class="hljs-keyword">AS</span> c
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> Orders <span class="hljs-keyword">AS</span> o
+<span class="hljs-keyword">ON</span> c.id <span class="hljs-operator">=</span> o.customerId
+<span class="hljs-keyword">WHERE</span> o.id <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>;
+</code></pre>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n × m) — worst-case complexity using a naive nested-loop join, where n represents the number of customers and m represents the number of orders.</li>
+<li>Space: Depends on the join algorithm selected by the database engine.</li>
+</ul>
+<p>Actual performance depends on indexing and query optimization. An index on <code>customerId</code> can improve order lookups.</p>
+<p><strong>Takeaway</strong></p>
+<p>Combining a <code>LEFT JOIN</code> with <code>IS NULL</code> allows us to identify records that do not have a corresponding match in another table. This technique is known as an anti-join and is particularly useful for identifying missing relationships.</p>
+<hr />
     </article>
 </main>
 <!-- DDS:RENDER:git-wiki-style-blog:END -->
