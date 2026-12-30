@@ -33,6 +33,15 @@
 }
 
 @media (min-width: 768px) {
+    #home,
+    #whatIdo {
+        font-size: 1rem;
+    }
+
+    #home h1 {
+        font-size: clamp(1.95rem, 7.4vw, 3.5rem);
+    }
+
     .intro {
         max-width: 900px; /* Maximum width for the intro */
     }
@@ -72,7 +81,7 @@ body {
     display: flex;
     flex-direction: column;
     font-family: Arial, sans-serif;
-    background-color: #000; /* Black background for the entire page */
+    background-color: #0c1013; /* Black background for the entire page */
     color: #fff; /* White text as default color */
     min-height: 100vh; /* Ensure body takes full height */
 }
@@ -114,6 +123,42 @@ main {
 
 .intro div p {
     text-align: justify; /* Justifies the text within the container */
+}
+
+/* =========================================================
+   Home Page Typography
+   ========================================================= */
+
+#home,
+#whatIdo {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd2d7;
+}
+
+#home h1 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.13;
+    letter-spacing: -.06em;
+    color: #fafafa;
+    margin: .45rem 0;
+}
+
+#whatIdo h2 {
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 1.13;
+    letter-spacing: -.035em;
+    color: #fafafa;
+    margin: .45rem 0;
+}
+
+#home a {
+    color: #74dfc5;
+    text-underline-offset: .22em;
+}
+
+#home a:hover {
+    color: white;
 }
 
 /* Footer Styles */
@@ -162,13 +207,7 @@ header nav ul li a {
     font-size: 1.2em;
 }
 
-/* About Section Styling */
-#about {
-    justify-content: center;
-    background-color: #000; /* Keeps the background black */
-}
-
-/* White Content Box for About Section and Contact Form */
+/* Shared content box used by the contact form */
 .content-box {
     background-color: #fff; /* White box for content */
     color: #333; /* Dark text color inside the box */
@@ -189,13 +228,6 @@ header nav ul li a {
     font-size: 18px;
     line-height: 1.6;
     margin-bottom: 20px;
-}
-
-/* Contact Section Styling */
-#contact {
-    background-color: #000; /* Black background */
-    padding: 60px 20px;
-    text-align: center;
 }
 
 /* Form Styling */
