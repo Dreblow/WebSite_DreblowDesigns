@@ -362,3 +362,42 @@ Actual performance depends on indexing and query optimization. An index on `cust
 Combining a `LEFT JOIN` with `IS NULL` allows us to identify records that do not have a corresponding match in another table. This technique is known as an anti-join and is particularly useful for identifying missing relationships.
 
 ---
+
+### 196. Delete Duplicate Emails
+
+[LeetCode – Delete Duplicate Emails](https://leetcode.com/problems/delete-duplicate-emails/)
+
+**Intuition**
+
+Use a self join to identify records that share the same email address. Since the record with the smallest ID must be preserved, delete any duplicate record that has a larger ID than another record with the same email address.
+
+**Approach**
+
+1. Assign the alias `A` to the Person table.
+2. Join the Person table against itself using the alias `B`.
+3. Use `ON` to match records containing identical email addresses.
+4. Use `WHERE A.id > B.id` to identify duplicate records with larger IDs.
+5. Use `DELETE A` to remove the identified records while preserving the record with the smallest ID.
+
+```sql
+DELETE A
+FROM Person AS A
+JOIN Person AS B
+ON A.email = B.email
+WHERE A.id > B.id;
+```
+
+**Complexity**
+
+- Time: O(n²) — worst-case complexity using a naive nested-loop join, where n represents the number of records.
+- Space: Depends on the join algorithm and deletion strategy selected by the database engine.
+
+Actual performance depends on indexing, query optimization, and database maintenance operations.
+
+**Takeaway**
+
+A self join can be combined with `DELETE` to remove records based on relationships within the same table. Using a comparison between unique IDs allows us to control which duplicate records are preserved.
+
+In MySQL, specifying `DELETE A` identifies which table alias is targeted for deletion.
+
+---

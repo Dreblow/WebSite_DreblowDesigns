@@ -482,6 +482,34 @@ be applied to solve programming problems efficiently.</p>
 <p><strong>Takeaway</strong></p>
 <p>Combining a <code>LEFT JOIN</code> with <code>IS NULL</code> allows us to identify records that do not have a corresponding match in another table. This technique is known as an anti-join and is particularly useful for identifying missing relationships.</p>
 <hr />
+<h3 id="196-delete-duplicate-emails" tabindex="-1">196. Delete Duplicate Emails</h3>
+<p><a href="https://leetcode.com/problems/delete-duplicate-emails/" target="_blank" rel="noopener noreferrer">LeetCode – Delete Duplicate Emails</a></p>
+<p><strong>Intuition</strong></p>
+<p>Use a self join to identify records that share the same email address. Since the record with the smallest ID must be preserved, delete any duplicate record that has a larger ID than another record with the same email address.</p>
+<p><strong>Approach</strong></p>
+<ol>
+<li>Assign the alias <code>A</code> to the Person table.</li>
+<li>Join the Person table against itself using the alias <code>B</code>.</li>
+<li>Use <code>ON</code> to match records containing identical email addresses.</li>
+<li>Use <code>WHERE A.id &gt; B.id</code> to identify duplicate records with larger IDs.</li>
+<li>Use <code>DELETE A</code> to remove the identified records while preserving the record with the smallest ID.</li>
+</ol>
+<pre><code class="hljs sql"><span class="hljs-keyword">DELETE</span> A
+<span class="hljs-keyword">FROM</span> Person <span class="hljs-keyword">AS</span> A
+<span class="hljs-keyword">JOIN</span> Person <span class="hljs-keyword">AS</span> B
+<span class="hljs-keyword">ON</span> A.email <span class="hljs-operator">=</span> B.email
+<span class="hljs-keyword">WHERE</span> A.id <span class="hljs-operator">&gt;</span> B.id;
+</code></pre>
+<p><strong>Complexity</strong></p>
+<ul>
+<li>Time: O(n²) — worst-case complexity using a naive nested-loop join, where n represents the number of records.</li>
+<li>Space: Depends on the join algorithm and deletion strategy selected by the database engine.</li>
+</ul>
+<p>Actual performance depends on indexing, query optimization, and database maintenance operations.</p>
+<p><strong>Takeaway</strong></p>
+<p>A self join can be combined with <code>DELETE</code> to remove records based on relationships within the same table. Using a comparison between unique IDs allows us to control which duplicate records are preserved.</p>
+<p>In MySQL, specifying <code>DELETE A</code> identifies which table alias is targeted for deletion.</p>
+<hr />
     </article>
 </main>
 <!-- DDS:RENDER:git-wiki-style-blog:END -->
